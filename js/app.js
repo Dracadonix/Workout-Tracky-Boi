@@ -5,6 +5,7 @@ import {
   FEELS, isPlanLink, avoidMatches, habits, favorites, insights, suggestSteps, checkinDue, goalAfterCheckin, weekText,
   PACES, liftText, lastLifts, readyForMore, weightTrend, caloriePlan,
 } from './model.js';
+import { parseOura, applyOura } from './oura.js';
 import * as store from './store.js';
 import { drawChart, shortDate } from './charts.js';
 
@@ -169,6 +170,7 @@ function viewToday() {
     </div>
     ${welcomeCard() || checkinCard() || backupCard()}
     ${s.planLink && selected === today ? `<a class="btn main plan" href="${esc(s.planLink)}" target="_blank" rel="noopener">Open today’s workout and meal plan</a>` : ''}
+    ${s.oura && selected === today ? `<section class="notice"><h2>Sleep and steps from Oura</h2>${ouraButtons}</section>` : ''}
     <section class="part"><h2>Morning</h2>
       ${row({ kind: 'sleep', name: 'Sleep', done: slept, value: slept ? `${hours(slept / 60)}${d.sleep.quality ? ` · ${SCALES.quality[d.sleep.quality - 1].toLowerCase()}` : ''}` : 'How did you sleep last night?' })}
       ${meds.length ? row({
@@ -235,8 +237,9 @@ const SHEETS = {
   sleep: {
     title: 'Sleep',
     body: (d, x, h) => `<div class="pair">${field('bed', 'Went to bed', 'type="time" required', d.sleep?.bed || h.bed)}${field('wake', 'Woke up', 'type="time" required', d.sleep?.wake || h.wake)}</div>${scale('quality', 'How well did you sleep?', d.sleep?.quality)}`,
-    save: (f) => {
+    save: (f, _, x) => {
       const sleep = { bed: f.get('bed'), wake: f.get('wake'), quality: f.get('quality') };
+      if (x && x.bed === sleep.bed && x.wake === sleep.wake) sleep.asleep = x.asleep;
       return sleepMinutes(sleep) ? (d) => { d.sleep = sleep; } : 'Check the two times. They need to be different.';
     },
     clear: (d) => { delete d.sleep; }, has: (d) => d.sleep,
@@ -381,8 +384,14 @@ function showVeryHigh(bp) {
 sheet.addEventListener('submit', (e) => {
   e.preventDefault();
   if (e.target.id === 'checkin') return saveCheckin(new FormData(e.target));
+  if (e.target.id === 'oura') {
+    const text = new FormData(e.target).get('oura');
+    if (importOura(text)) sheet.close();
+    else $('.error', sheet).textContent = 'No Oura sleep or steps were found in that text.';
+    return;
+  }
   if (!open) return;
-  const result = SHEETS[open.kind].save(new FormData(e.target), open.item);
+  const result = SHEETS[open.kind].save(new FormData(e.target), open.item, store.state.days[open.key]?.sleep);
   if (typeof result === 'string') { $('.error', sheet).textContent = result; return; }
   if (!saveDay(result, open.key)) { $('.error', sheet).textContent = FULL; return; }
   open = null;
@@ -435,6 +444,42 @@ function saveCheckin(f) {
     return ok;
   });
 }
+
+// ---------- Oura ----------
+
+const RUN_SHORTCUT = 'shortcuts://run-shortcut?name=Daybook';
+const ouraButtons = '<div class="actions"><a class="btn" href="' + RUN_SHORTCUT + '">1. Get Oura data</a><button type="button" class="btn main" data-act="ouraPaste" data-fid="oura">2. Paste it here</button></div>';
+function importOura(text) {
+  const found = parseOura(text);
+  if (!Object.keys(found.sleep).length && !Object.keys(found.steps).length) return false;
+  let n;
+  withUndo('Up to date with Oura', () => {
+    const ok = store.update((s) => { n = applyOura(s, found, today); s.oura = true; });
+    render();
+    return ok;
+  });
+  if (n.nights || n.days) $('span', toastBox).textContent = `Added ${[n.nights && plural(n.nights, 'night'), n.days && `steps for ${plural(n.days, 'day')}`].filter(Boolean).join(' and ')}`;
+  else toast('Already up to date with Oura');
+  return true;
+}
+async function ouraPaste() {
+  let text = '';
+  try { text = await navigator.clipboard.readText(); } catch { /* She can paste into the box instead. */ }
+  if (text && importOura(text)) return;
+  sheet.innerHTML = `<form id="oura">${sheetHead('Paste your Oura data')}<p>${text ? 'The copied text was not from the Daybook shortcut. Run the shortcut, then come back.' : 'Run the shortcut first. Then press and hold in the box and tap Paste.'}</p>
+    <label><span class="sr">Oura data</span><textarea name="oura"></textarea></label><div class="sheet-foot"><p class="error" role="alert"></p><button class="btn main">Add to Daybook</button></div></form>`;
+  if (!sheet.open) sheet.showModal();
+}
+const OURA_GUIDE = `<details><summary>Set it up once (about 10 minutes)</summary><ol>
+  <li>In the Oura app, open the menu, then Settings, Data sharing, Apple Health. Turn on “Connect to Health” and allow Sleep and Steps.</li>
+  <li>Open the Shortcuts app, tap +, and name the new shortcut <b>Daybook</b>.</li>
+  <li>Add the action <b>Find Health Samples</b>. Set Type to Steps, Start Date to the last 7 days, Source to Oura, and Group By to Day.</li>
+  <li>Add <b>Repeat with Each</b> for those samples. Inside it add a <b>Text</b> action: type <code>Steps |</code>, insert the Repeat Item’s Start Date, type <code>|</code>, and insert its Value.</li>
+  <li>After End Repeat, add <b>Find Health Samples</b> again. Set Type to Sleep, Start Date to the last 7 days, and Source to Oura. Do not group it.</li>
+  <li>Add <b>Repeat with Each</b> for those. Inside it add a <b>Text</b> action: <code>Sleep |</code> Start Date <code>|</code> End Date <code>|</code> Value.</li>
+  <li>After End Repeat, add one more <b>Text</b> action. Insert the first Repeat Results, start a new line, and insert the second.</li>
+  <li>Add <b>Copy to Clipboard</b>. Run it once and allow it to read Health.</li></ol>
+  <p class="muted">Names can differ a little between iPhone versions. Dates need to include the time.</p></details>`;
 
 // ---------- trends ----------
 
@@ -533,6 +578,7 @@ function viewSettings() {
       <form class="inline" data-form="avoid"><label><span class="label">Add one</span><input name="avoid" data-fid="avoid-add" maxlength="60" autocomplete="off"></label><button class="btn main">Add</button></form></section>
     <section class="block"><h2>Check-ins on your iPhone</h2><p>Add a daily reminder to your calendar. Tap one, then tap Add. You can change the time in Calendar.</p>
       <div class="actions"><a class="btn" href="reminders/morning.ics" target="_blank">Morning, 7:00</a><a class="btn" href="reminders/midday.ics" target="_blank">School days, 12:30</a><a class="btn" href="reminders/evening.ics" target="_blank">Evening, 8:00</a></div></section>
+    <section class="block"><h2>Oura Ring</h2><p>Bring in sleep and steps from the last 7 days. Anything you typed yourself is kept.</p>${ouraButtons}${OURA_GUIDE}</section>
     <section class="block"><h2>Daily workout and meal plan</h2>
       <label><span class="label">Link to your Google Doc</span><input data-plan data-fid="plan" type="url" maxlength="399" autocomplete="off" value="${esc(s.planLink)}"></label>
       <p class="muted">The plan cannot see what you log here. Share your week, then paste it into the box at the top of the plan so the next one can fit you better.</p>
@@ -611,6 +657,7 @@ const ACTIONS = {
   notes: () => { includeNotes = !includeNotes; render(); },
   backup,
   shareWeek,
+  ouraPaste,
   checkin: openCheckin,
   skipCheckin: () => { store.update((s) => { s.checkins.push({ date: today }); }); render(); },
   restore: () => $('#restore').click(),

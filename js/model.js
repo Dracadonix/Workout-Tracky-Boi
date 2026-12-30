@@ -58,6 +58,8 @@ export function sleepMinutes(sleep) {
   if (!sleep || !TIME.test(sleep.bed) || !TIME.test(sleep.wake)) return null;
   const mins = (t) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3));
   const diff = (mins(sleep.wake) - mins(sleep.bed) + 1440) % 1440;
+  // The ring knows time really asleep, which is less than time in bed.
+  if (sleep.asleep > 0 && sleep.asleep <= diff) return sleep.asleep;
   return diff || null;
 }
 
@@ -100,7 +102,7 @@ export function cleanDay(raw) {
   const put = (k, v) => { if (v !== null && v !== '' && !(Array.isArray(v) && !v.length)) day[k] = v; };
 
   if (sleepMinutes(raw.sleep)) {
-    day.sleep = { bed: raw.sleep.bed, wake: raw.sleep.wake, quality: num(raw.sleep.quality, 1, 5) };
+    day.sleep = { bed: raw.sleep.bed, wake: raw.sleep.wake, quality: num(raw.sleep.quality, 1, 5), asleep: num(raw.sleep.asleep, 1, 1439) };
   }
   put('steps', num(raw.steps, 0, 150000));
   put('water', num(raw.water, 1, 40));
@@ -132,7 +134,7 @@ export function cleanDay(raw) {
 }
 
 export function emptyState() {
-  return { version: 1, name: '', goals: { ...DEFAULT_GOALS }, meds: [], days: {}, lastBackup: null, welcomed: false, avoid: [], planLink: '', checkins: [], pace: 0, stepsChosen: false };
+  return { version: 1, name: '', goals: { ...DEFAULT_GOALS }, meds: [], days: {}, lastBackup: null, welcomed: false, avoid: [], planLink: '', checkins: [], pace: 0, stepsChosen: false, oura: false };
 }
 
 export function cleanState(raw) {
@@ -160,6 +162,7 @@ export function cleanState(raw) {
   s.avoid = [...new Set(list(raw.avoid).map((a) => text(a, 60)).filter(Boolean))];
   s.planLink = isPlanLink(raw.planLink) ? raw.planLink : '';
   s.pace = PACES.includes(raw.pace) ? raw.pace : 0;
+  s.oura = raw.oura === true;
   s.stepsChosen = raw.stepsChosen === true;
   s.checkins = list(raw.checkins).map((c) => {
     c = object(c);

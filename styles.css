@@ -187,3 +187,6 @@ thead th { font-size: .9rem; color: var(--muted); }
   main { max-width: none; padding: 0; }
   .block { padding: .4rem 0; } tr { break-inside: avoid; } h2 { break-after: avoid; }
 }
+
+ol { padding-left: 1.4rem; margin: 0 0 .8rem; display: grid; gap: .6rem; }
+code { background: var(--main-soft); padding: 0 .3em; border-radius: .3em; white-space: nowrap; }
