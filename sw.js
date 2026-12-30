@@ -1,6 +1,6 @@
 // Fresh files when online, the saved copy when offline.
 const PREFIX = 'daybook-';
-const CACHE = `${PREFIX}1`;
+const CACHE = `${PREFIX}2`;
 const FILES = [
   './', 'styles.css', 'manifest.webmanifest',
   'js/app.js', 'js/model.js', 'js/store.js', 'js/charts.js',

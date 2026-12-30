@@ -151,3 +151,36 @@ test('a named walk can be logged again, newest version first', () => {
   assert.equal(m.favorites(s)[0].minutes, 55);
   assert.equal(m.weekProgress(s, '2026-12-30').miles, 7);
 });
+
+const weighIns = (perWeek) => Object.fromEntries([0, 7, 14, 21].map((i) => [m.addDays('2026-12-30', -i), { weight: 180 - (perWeek * i) / 7 }]));
+
+test('weight trend is pounds a week, and waits for enough weigh-ins', () => {
+  assert.equal(m.weightTrend(withDays(weighIns(-1)), '2026-12-30'), -1);
+  assert.equal(m.weightTrend(withDays(weighIns(0.5)), '2026-12-30'), 0.5);
+  assert.equal(m.weightTrend(withDays({ '2026-12-30': { weight: 180 }, '2026-12-01': { weight: 190 } }), '2026-12-30'), null);
+});
+
+test('calorie plan shares the weekly gap between exercise and food', () => {
+  const day = { weight: 200, exercise: [{ kind: 'Walk', minutes: 60, miles: 4 }] };
+  const plan = m.caloriePlan(withDays({ '2026-12-30': day }, { pace: 1 }), '2026-12-30');
+  assert.deepEqual(plan, { goal: 3500, burned: 290, food: 460 });
+  assert.equal(m.caloriePlan(withDays({ '2026-12-30': day }), '2026-12-30'), null);
+  assert.equal(m.caloriePlan(withDays({}, { pace: 1 }), '2026-12-30'), null);
+  assert.equal(withDays({}, { pace: 5 }).pace, 0);
+});
+
+test('strength moves are cleaned, remembered, and flagged when ready for more', () => {
+  const s = withDays({
+    '2026-12-28': { exercise: [{ kind: 'Strength', minutes: 30, lifts: [{ name: 'Row', lb: 40, sets: 3, reps: 12 }, { name: 'Bad', sets: 0, reps: 1 }] }] },
+    '2026-12-21': { exercise: [{ kind: 'Strength', minutes: 30, lifts: [{ name: 'row', lb: 35, sets: 3, reps: 10 }, { name: 'Plank', sets: 2, reps: 1 }] }] },
+    '2026-12-20': { exercise: [{ kind: 'Walk', minutes: 30, lifts: [{ name: 'Row', sets: 1, reps: 1 }] }] },
+  });
+  assert.deepEqual(m.lastLifts(s).map(m.liftText), ['Row 3 × 12 at 40 lb', 'Plank 2 × 1']);
+  assert.equal(m.readyForMore(m.lastLifts(s)[0]), true);
+  assert.deepEqual(s.days['2026-12-20'].exercise[0].lifts, []);
+});
+
+test('a steps goal she chose is never lowered for her', () => {
+  const days = Object.fromEntries(m.lastDays('2026-12-29', 10).map((k) => [k, { steps: 3000 }]));
+  assert.equal(m.suggestSteps(withDays(days, { stepsChosen: true }), '2026-12-30'), null);
+});

@@ -16,9 +16,12 @@ export const SCALES = {
   stress: ['None', 'A little', 'Some', 'High', 'Very high'],
   quality: ['Very poor', 'Poor', 'Okay', 'Good', 'Great'],
 };
+// Pounds to lose each week. The CDC describes 1 to 2 as a steady pace, so nothing faster is offered.
+export const PACES = [0, 0.5, 1, 1.5, 2];
+export const CALORIES_PER_POUND = 3500; // a common rule of thumb, so the scale has the last word
 export const FEELS = { hard: 'Too much', right: 'About right', more: 'Ready for more', hurt: 'Something hurt' };
 // Starting goals suit someone who already walks most days. The CDC minimum is 150 minutes and 2 strength days a week.
-export const DEFAULT_GOALS = { steps: 9000, water: 8, sleep: 7, exercise: 210, strength: 2 };
+export const DEFAULT_GOALS = { steps: 10000, water: 8, sleep: 7, exercise: 210, strength: 2 };
 export const GOAL_LIMITS = {
   steps: [500, 40000], water: [1, 20], sleep: [4, 12], exercise: [10, 1500], strength: [1, 7],
 };
@@ -84,6 +87,13 @@ export function cleanBp(b) {
   return { id: id(b.id), sys, dia, pulse: num(b.pulse, 25, 250), time: TIME.test(b.time) ? b.time : null };
 }
 
+// Weight is null for bodyweight moves such as planks or push-ups.
+export function cleanLift(l) {
+  l = object(l);
+  const name = text(l.name, 60), sets = num(l.sets, 1, 20), reps = num(l.reps, 1, 200);
+  return name && sets && reps ? { name, sets, reps, lb: num(l.lb, 0.5, 1000, 1) } : null;
+}
+
 export function cleanDay(raw) {
   raw = object(raw);
   const day = {};
@@ -114,7 +124,7 @@ export function cleanDay(raw) {
     const kind = pick(x.kind, EXERCISE_KINDS);
     const minutes = num(x.minutes, 1, 600);
     return kind && minutes
-      ? { id: id(x.id), kind, minutes, effort: pick(x.effort, EFFORTS) || 'Medium', miles: num(x.miles, 0.1, 100, 2), note: text(x.note, 300) }
+      ? { id: id(x.id), kind, minutes, effort: pick(x.effort, EFFORTS) || 'Medium', miles: num(x.miles, 0.1, 100, 2), note: text(x.note, 300), lifts: kind === 'Strength' ? list(x.lifts).map(cleanLift).filter(Boolean).slice(0, 20) : [] }
       : null;
   }).filter(Boolean));
   put('meds', list(raw.meds).filter((m) => typeof m === 'string' && /^[\w-]{1,40}$/.test(m)));
@@ -122,7 +132,7 @@ export function cleanDay(raw) {
 }
 
 export function emptyState() {
-  return { version: 1, name: '', goals: { ...DEFAULT_GOALS }, meds: [], days: {}, lastBackup: null, welcomed: false, avoid: [], planLink: '', checkins: [] };
+  return { version: 1, name: '', goals: { ...DEFAULT_GOALS }, meds: [], days: {}, lastBackup: null, welcomed: false, avoid: [], planLink: '', checkins: [], pace: 0, stepsChosen: false };
 }
 
 export function cleanState(raw) {
@@ -149,6 +159,8 @@ export function cleanState(raw) {
   s.welcomed = raw.welcomed === true;
   s.avoid = [...new Set(list(raw.avoid).map((a) => text(a, 60)).filter(Boolean))];
   s.planLink = isPlanLink(raw.planLink) ? raw.planLink : '';
+  s.pace = PACES.includes(raw.pace) ? raw.pace : 0;
+  s.stepsChosen = raw.stepsChosen === true;
   s.checkins = list(raw.checkins).map((c) => {
     c = object(c);
     return isDateKey(c.date) ? { date: c.date, feel: pick(c.feel, Object.keys(FEELS)), change: text(c.change, 500) } : null;
@@ -296,7 +308,7 @@ export function favorites(state, limit = 4) {
   for (const k of Object.keys(state.days).sort().reverse()) {
     for (const x of state.days[k].exercise || []) {
       const key = `${x.kind}|${x.note.toLowerCase()}`;
-      if (x.note && !seen.has(key)) seen.set(key, x);
+      if ((x.note || x.lifts.length) && !seen.has(key)) seen.set(key, x);
       if (seen.size >= limit) return [...seen.values()];
     }
   }
@@ -347,7 +359,7 @@ export function suggestSteps(state, today) {
   const avg = average(steps), goal = state.goals.steps;
   const round = (n) => Math.max(1000, Math.min(15000, Math.round(n / 250) * 250));
   if (avg >= goal * 1.05 && round(avg * 1.1) > goal) return round(avg * 1.1);
-  if (avg < goal * 0.65 && round(avg * 1.15) < goal) return round(avg * 1.15);
+  if (!state.stepsChosen && avg < goal * 0.65 && round(avg * 1.15) < goal) return round(avg * 1.15);
   return null;
 }
 
@@ -370,6 +382,8 @@ export function weekText(state, today) {
   const kinds = {};
   for (const k of keys) for (const x of state.days[k]?.exercise || []) kinds[x.kind] = (kinds[x.kind] || 0) + x.minutes;
   const meals = [...new Set(keys.flatMap((k) => (state.days[k]?.meals || []).map((m) => `${m.what} (${m.type.toLowerCase()})`)))];
+  const lifts = [...new Set(keys.flatMap((k) => (state.days[k]?.exercise || []).flatMap((x) => x.lifts.map(liftText))))];
+  const trend = weightTrend(state, today);
   const check = state.checkins.at(-1);
   const recent = check && check.date > addDays(today, -7) ? check : null;
   return [
@@ -379,7 +393,60 @@ export function weekText(state, today) {
     r.avg.sleep !== null && `Sleep: ${r.avg.sleep.toFixed(1)} hours a night on average`,
     meals.length && `Meals: ${meals.join('; ')}`,
     state.avoid.length && `Foods I avoid: ${state.avoid.join(', ')}`,
+    lifts.length && `Strength moves: ${lifts.join('; ')}`,
+    state.pace && `Weight goal: lose ${state.pace} lb a week`,
+    trend !== null && `Weight trend: ${trend <= 0 ? 'down' : 'up'} ${Math.abs(trend).toFixed(1)} lb a week over the last month`,
     recent?.feel && `How exercise felt: ${FEELS[recent.feel]}`,
     recent?.change && `I would like changed: ${recent.change}`,
   ].filter(Boolean).join('\n');
+}
+
+// ---------- strength ----------
+
+export const liftText = (l) => `${l.name} ${l.sets} × ${l.reps}${l.lb ? ` at ${l.lb} lb` : ''}`;
+
+// The most recent entry for each move she has logged, newest first.
+export function lastLifts(state) {
+  const seen = new Map();
+  for (const k of Object.keys(state.days).sort().reverse()) {
+    for (const x of [...(state.days[k].exercise || [])].reverse()) {
+      for (const l of x.lifts) if (!seen.has(l.name.toLowerCase())) seen.set(l.name.toLowerCase(), l);
+    }
+  }
+  return [...seen.values()];
+}
+// Muscle grows when the work grows: 12 or more reps in every set means it is time for a little more.
+export const readyForMore = (l) => l.reps >= 12;
+
+// ---------- weight ----------
+
+// Pounds a week over the last 4 weeks (a fitted line, so one heavy morning does not matter).
+// Null until there are 4 weigh-ins at least 10 days apart.
+export function weightTrend(state, today) {
+  const pts = lastDays(today, 28).map((k, i) => [i, dayValue(state, k, 'weight')]).filter((p) => p[1] !== null);
+  if (pts.length < 4 || pts.at(-1)[0] - pts[0][0] < 10) return null;
+  const mx = average(pts.map((p) => p[0])), my = average(pts.map((p) => p[1]));
+  const slope = pts.reduce((a, [x, y]) => a + (x - mx) * (y - my), 0) / pts.reduce((a, [x]) => a + (x - mx) ** 2, 0);
+  return Math.round(slope * 70) / 10;
+}
+
+// Rough effort levels (METs) for each kind of exercise. One is what the body burns at rest.
+const METS = { Walk: 3.5, Strength: 3.5, 'Stretching or yoga': 2.5, Balance: 2.5, Bike: 6, Swim: 6, Dance: 5, Class: 5, 'Yard work': 4, Other: 3.5 };
+
+// Calories above resting, as an estimate. Walks with miles use distance, which is more accurate than time.
+export function exerciseCalories(x, lb) {
+  const kg = lb * 0.4536;
+  if (x.kind === 'Walk' && x.miles) return 0.8 * kg * x.miles;
+  const met = METS[x.kind] * { Easy: 0.8, Medium: 1, Hard: 1.3 }[x.effort];
+  return (met - 1) * kg * (x.minutes / 60);
+}
+
+// How this week's exercise and eating share the weekly calorie gap. Null without a goal or a weight.
+export function caloriePlan(state, key) {
+  const weighed = Object.keys(state.days).filter((k) => state.days[k].weight).sort();
+  const at = weighed.filter((k) => k <= key).at(-1) || weighed[0];
+  if (!state.pace || !at) return null;
+  const goal = state.pace * CALORIES_PER_POUND;
+  const burned = weekOf(key).flatMap((k) => state.days[k]?.exercise || []).reduce((a, x) => a + exerciseCalories(x, state.days[at].weight), 0);
+  return { goal, burned: Math.round(burned / 10) * 10, food: Math.max(0, Math.round((goal - burned) / 7 / 10) * 10) };
 }
