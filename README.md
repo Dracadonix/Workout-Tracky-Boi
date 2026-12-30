@@ -11,7 +11,9 @@ A private daily wellness tracker for iPhone. It logs sleep, medicines, blood pre
 
 This repository is public. Never commit anyone's name, birth date, health details or backup files.
 
-## Put it online
+The app is at https://workout-tracky-boi-v1ii.vercel.app. Vercel updates it from `main`.
+
+## Put it on GitHub Pages too
 
 1. In this repository, open **Settings > Pages**.
 2. Choose **Deploy from a branch**, then `main` and `/ (root)`, and save.
@@ -19,7 +21,7 @@ This repository is public. Never commit anyone's name, birth date, health detail
 
 ## Put it on an iPhone
 
-Open that address in Safari, tap **Share**, then **Add to Home Screen**. Always open it from the Home Screen: that copy keeps its own entries.
+Open the Vercel address in Safari, tap **Share**, then **Add to Home Screen**. Always open it from the Home Screen: that copy keeps its own entries.
 
 ## Work on it
 
@@ -33,6 +35,7 @@ npm test
 | File | What it holds |
 | --- | --- |
 | `js/model.js` | Dates, cleaning, summaries and learning. No page code, covered by tests |
+| `js/config.js` | The link to the daily plan |
 | `js/store.js` | Saving to the device |
 | `js/app.js` | Pages and entry forms |
 | `js/oura.js` | Reading Oura sleep and steps copied by an iPhone Shortcut |

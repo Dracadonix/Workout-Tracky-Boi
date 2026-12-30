@@ -6,6 +6,7 @@ import {
   PACES, liftText, lastLifts, readyForMore, weightTrend, caloriePlan,
 } from './model.js';
 import { parseOura, applyOura } from './oura.js';
+import { PLAN_LINK } from './config.js';
 import * as store from './store.js';
 import { drawChart, shortDate } from './charts.js';
 
@@ -69,6 +70,7 @@ function toast(message, undo) {
 }
 const FULL = 'That could not be saved. This device may be out of storage.';
 function saveDay(change, key = selected) {
+  toastBox.replaceChildren(); // An older Undo would also take back this newer entry.
   const ok = store.updateDay(key, change);
   if (!ok) toast(FULL);
   render();
@@ -156,6 +158,7 @@ function viewToday() {
 
   return `<div class="today">
     <header><p class="muted">${selected === today ? hello : selected === addDays(today, -1) ? 'Yesterday' : 'Looking back'}</p><h1>${longDate(selected)}</h1></header>
+    ${selected === today ? `<a class="btn main plan" href="${esc(s.planLink || PLAN_LINK)}" target="_blank" rel="noopener">Open today’s workout and meal plan</a>` : ''}
     <div class="side">
       <section aria-label="Choose a day">
         <div class="week-row"><button type="button" class="round" data-week="-7" data-fid="wk-back" aria-label="Week before">${icon('back')}</button>
@@ -169,7 +172,6 @@ function viewToday() {
       ${weightCard()}
     </div>
     ${welcomeCard() || checkinCard() || backupCard()}
-    ${s.planLink && selected === today ? `<a class="btn main plan" href="${esc(s.planLink)}" target="_blank" rel="noopener">Open today’s workout and meal plan</a>` : ''}
     ${s.oura && selected === today ? `<section class="notice"><h2>Sleep and steps from Oura</h2>${ouraButtons}</section>` : ''}
     <section class="part"><h2>Morning</h2>
       ${row({ kind: 'sleep', name: 'Sleep', done: slept, value: slept ? `${hours(slept / 60)}${d.sleep.quality ? ` · ${SCALES.quality[d.sleep.quality - 1].toLowerCase()}` : ''}` : 'How did you sleep last night?' })}
@@ -256,7 +258,7 @@ const SHEETS = {
   },
   body: {
     title: 'Weight and symptoms',
-    body: (d) => `<div class="pair">${field('weight', 'Weight (lb)', 'inputmode="decimal" maxlength="6"', d.weight)}${field('glucose', 'Blood sugar (mg/dL)', whole, d.glucose)}</div><fieldset><legend>Anything bothering you?</legend>${chips('symptoms', SYMPTOMS, d.symptoms, 'checkbox')}</fieldset>`,
+    body: (d) => `<div class="pair">${field('weight', 'Weight', 'inputmode="decimal" maxlength="6" placeholder="lb"', d.weight)}${field('glucose', 'Blood sugar', `${whole} placeholder="mg/dL"`, d.glucose)}</div><fieldset><legend>Anything bothering you?</legend>${chips('symptoms', SYMPTOMS, d.symptoms, 'checkbox')}</fieldset>`,
     save: (f) => {
       const weight = typed(f, 'weight', 50, 900);
       const glucose = typed(f, 'glucose', 20, 700);
@@ -567,7 +569,7 @@ function viewSummary() {
 function viewSettings() {
   const s = store.state;
   const meds = medsOn(s, today);
-  const goal = (k, label) => field(k, label, `inputmode="decimal" maxlength="6" data-goal="${k}" data-fid="goal-${k}"`, s.goals[k]);
+  const goal = (k, label) => field(k, label, `inputmode="decimal" maxlength="6" data-goal="${k}" data-fid="goal-${k}"`, fmt(s.goals[k], 1));
   return `<h1>Settings</h1>
     <section class="block"><h2>Your name</h2><label><span class="sr">Your name</span><input data-name data-fid="name" maxlength="40" autocomplete="off" value="${esc(s.name)}"></label></section>
     <section class="block"><h2>Medicines and vitamins</h2><p class="muted">These become a daily checklist on the Today page.</p>
@@ -580,7 +582,8 @@ function viewSettings() {
       <div class="actions"><a class="btn" href="reminders/morning.ics" target="_blank">Morning, 7:00</a><a class="btn" href="reminders/midday.ics" target="_blank">School days, 12:30</a><a class="btn" href="reminders/evening.ics" target="_blank">Evening, 8:00</a></div></section>
     <section class="block"><h2>Oura Ring</h2><p>Bring in sleep and steps from the last 7 days. Anything you typed yourself is kept.</p>${ouraButtons}${OURA_GUIDE}</section>
     <section class="block"><h2>Daily workout and meal plan</h2>
-      <label><span class="label">Link to your Google Doc</span><input data-plan data-fid="plan" type="url" maxlength="399" autocomplete="off" value="${esc(s.planLink)}"></label>
+      <p>The button on the Today page opens your plan in Google Docs. You need to be signed in with the email it was shared with.</p>
+      <label><span class="label">Use a different link (optional)</span><input data-plan data-fid="plan" type="url" maxlength="399" autocomplete="off" value="${esc(s.planLink)}"></label>
       <p class="muted">The plan cannot see what you log here. Share your week, then paste it into the box at the top of the plan so the next one can fit you better.</p>
       <div><button type="button" class="btn" data-act="shareWeek">Share my week</button></div></section>
     <section class="block"><h2>Weight goal</h2><fieldset><legend>Pounds to lose each week</legend><div class="chips">${PACES.map((n) => `<label class="chip"><input type="radio" name="pace" value="${n}" data-fid="pace-${n}" ${n === s.pace ? 'checked' : ''}><span>${n || 'No goal'}</span></label>`).join('')}</div></fieldset>
@@ -700,7 +703,7 @@ main.addEventListener('change', async (e) => {
   else if (t.matches('[data-name]')) toast(store.update((s) => { s.name = t.value; }) ? 'Saved' : FULL);
   else if (t.matches('[data-plan]')) {
     const link = t.value.trim();
-    if (link && !isPlanLink(link)) return toast('That is not a Google Doc link');
+    if (link && !isPlanLink(link)) return toast('That is not a Google Docs link');
     toast(store.update((s) => { s.planLink = link; }) ? 'Saved' : FULL);
   } else if (t.dataset.goal) {
     const k = t.dataset.goal;
@@ -708,7 +711,7 @@ main.addEventListener('change', async (e) => {
     const n = Number(t.value.replace(/[,\s]/g, ''));
     if (n >= lo && n <= hi) toast(store.update((s) => { s.goals[k] = n; if (k === 'steps') s.stepsChosen = true; }) ? 'Saved' : FULL);
     else toast(`That goal can be from ${fmt(lo)} to ${fmt(hi)}`);
-    t.value = store.state.goals[k];
+    t.value = fmt(store.state.goals[k], 1);
   } else if (t.id === 'restore' && t.files[0]) {
     const next = readBackup(await t.files[0].text());
     t.value = '';
