@@ -1,1 +1,39 @@
-# Workout-Tracky-Boi
+# Daybook
+
+A private daily wellness tracker for iPhone. It logs sleep, medicines, blood pressure, weight, symptoms, meals, water, steps, movement breaks, exercise, mood and notes.
+
+- **Private.** Entries are stored only on the phone. There is no account and no server.
+- **Learns.** It fills in usual bedtimes, workouts and meals, points out patterns, and suggests goals that fit what is really logged.
+- **Checks in.** A weekly check-in adjusts the exercise goal, and calendar reminders can be added in Settings.
+- **For the doctor.** One page of averages and readings to print or save as a PDF.
+
+This repository is public. Never commit anyone's name, birth date, health details or backup files.
+
+## Put it online
+
+1. In this repository, open **Settings > Pages**.
+2. Choose **Deploy from a branch**, then `main` and `/ (root)`, and save.
+3. After a minute the app is at `https://dracadonix.github.io/Workout-Tracky-Boi/`.
+
+## Put it on an iPhone
+
+Open that address in Safari, tap **Share**, then **Add to Home Screen**. Always open it from the Home Screen: that copy keeps its own entries.
+
+## Work on it
+
+There is nothing to install or build. It needs Python 3 to serve the files and Node 22 or later for tests.
+
+```
+npm start    # http://localhost:8080
+npm test
+```
+
+| File | What it holds |
+| --- | --- |
+| `js/model.js` | Dates, cleaning, summaries and learning. No page code, covered by tests |
+| `js/store.js` | Saving to the device |
+| `js/app.js` | Pages and entry forms |
+| `js/charts.js` | Trend charts |
+| `sw.js` | Offline use. Add new files to its list |
+
+The app is not a medical device. The very high blood pressure warning (above 180 or above 120) follows the [American Heart Association](https://www.heart.org/en/health-topics/high-blood-pressure/the-facts-about-high-blood-pressure/high-bp-top-10), and the minimum exercise advice is from the [CDC](https://www.cdc.gov/physical-activity-basics/guidelines/adults.html). The font is Atkinson Hyperlegible Next, under the Open Font License.
