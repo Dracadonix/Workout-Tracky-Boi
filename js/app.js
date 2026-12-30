@@ -2,11 +2,12 @@ import {
   MEAL_TYPES, MEAL_TAGS, EXERCISE_KINDS, EFFORTS, SYMPTOMS, SCALES, GOAL_LIMITS,
   dateKey, parseKey, addDays, weekOf, lastDays, sleepMinutes, cleanBp, newId, medsOn, isVeryHigh,
   dayValue, weekProgress, summarize, recentMeals, readBackup, emptyState,
-  FEELS, isPlanLink, avoidMatches, habits, favorites, insights, suggestSteps, checkinDue, goalAfterCheckin, weekText,
-  PACES, liftText, lastLifts, readyForMore, weightTrend, caloriePlan,
+  FEELS, cleanMenu, isPlanLink, avoidMatches, habits, favorites, insights, suggestSteps, checkinDue, goalAfterCheckin, weekText,
+  PACES, mealChoices, toggleMeal, liftText, lastLifts, readyForMore, weightTrend, caloriePlan,
 } from './model.js';
 import { parseOura, applyOura } from './oura.js';
-import { PLAN_LINK } from './config.js';
+import { parseMenu } from './menu.js';
+import { PLAN_LINK, MENU_URL } from './config.js';
 import * as store from './store.js';
 import { drawChart, shortDate } from './charts.js';
 
@@ -51,6 +52,7 @@ let trendDays = 7;
 let summaryDays = 30;
 let includeNotes = false;
 let installPrompt = null;
+const fromPlan = new URLSearchParams(location.search).get('from') === 'plan';
 
 const standalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 const isApple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
@@ -142,6 +144,27 @@ const again = () => {
   return list.length ? `<div class="items"><p class="muted">Log again in one tap</p><div class="chips">${list.map((x, i) => `<button type="button" class="chip" data-again="${i}" data-fid="again-${i}">${esc(x.note || x.kind)}, ${x.miles ? `${fmt(x.miles, 2)} mi` : `${x.minutes} min`}</button>`).join('')}</div></div>` : '';
 };
 
+function safariCard() {
+  if (!isApple || standalone() || store.state.useSafari || (!store.state.welcomed && !fromPlan)) return '';
+  return `<section class="notice"><h2>Open Daybook from your Home Screen</h2><p>You are in Safari. If Daybook is on your Home Screen, open it there, because your entries are saved in that copy and not in this one.</p>
+    <div><button type="button" class="btn" data-act="useSafari">I use it in Safari</button></div></section>`;
+}
+const total = (list, k) => list.reduce((a, m) => a + (m[k] || 0), 0);
+const facts = (m) => [m.calories && `${fmt(m.calories)} calories`, m.protein && `${m.protein} g protein`].filter(Boolean).join(' · ');
+const pickOpen = {};
+function mealPicks(d) {
+  const s = store.state;
+  const hour = new Date().getHours();
+  const next = hour < 10 ? 'Breakfast' : hour < 15 ? 'Lunch' : 'Dinner';
+  const groups = MEAL_TYPES.map((type) => [type, mealChoices(s, selected, type)]).filter(([, list]) => list.length);
+  if (selected !== today && s.menu?.date !== selected) return '';
+  return `<div class="items picks">${groups.map(([type, list]) => `<details data-group="${type}" ${pickOpen[type] ?? type === next ? 'open' : ''}><summary>${type} choices</summary><div class="stack">${list.map((x, i) => {
+    const risky = avoidMatches(s.avoid, x.name);
+    return `<label class="check"><input type="checkbox" data-pick="${type}" data-index="${i}" data-fid="pick-${type}-${i}" ${d.meals?.some((m) => m.type === type && m.what === x.name) ? 'checked' : ''}><span>${esc(x.name)}<small>${x.usual ? 'You had this before' : facts(x)}</small>${risky.length ? `<small class="error">May contain ${esc(risky.join(' and '))}</small>` : ''}</span></label>`;
+  }).join('')}</div></details>`).join('')}
+    ${selected === today ? `<div><button type="button" class="btn" data-act="menuPaste" data-fid="menu">Paste today’s menu</button></div>` : ''}</div>`;
+}
+
 function viewToday() {
   const s = store.state;
   const d = s.days[selected] || {};
@@ -171,6 +194,7 @@ function viewToday() {
         <p><span><strong>${fmt(p.minutes)}</strong> of ${fmt(g.exercise)} minutes</span><span><strong>${p.strengthDays}</strong> of ${plural(g.strength, 'strength day')}</span>${p.miles ? `<span><strong>${fmt(p.miles, 1)}</strong> miles</span>` : ''}</p></section>
       ${weightCard()}
     </div>
+    ${safariCard()}
     ${welcomeCard() || checkinCard() || backupCard()}
     ${s.oura && selected === today ? `<section class="notice"><h2>Sleep and steps from Oura</h2>${ouraButtons}</section>` : ''}
     <section class="part"><h2>Morning</h2>
@@ -184,7 +208,7 @@ function viewToday() {
       ${row({ kind: 'body', name: 'Weight and symptoms', done: body, value: body || 'Weight, blood sugar, aches' })}
     </section>
     <section class="part"><h2>During the day</h2>
-      ${row({ kind: 'meals', name: 'Meals', done: d.meals, value: d.meals ? plural(d.meals.length, 'meal') : 'What did you eat?', below: items('meals', d.meals && [...d.meals].sort((a, b) => MEAL_TYPES.indexOf(a.type) - MEAL_TYPES.indexOf(b.type)), (m) => `${esc(m.what)}<small>${[m.type, ...m.tags.map((t) => t.toLowerCase())].join(' · ')}</small>`) })}
+      ${row({ kind: 'meals', name: 'Meals', done: d.meals, value: d.meals ? [plural(d.meals.length, 'meal'), facts({ calories: total(d.meals, 'calories'), protein: total(d.meals, 'protein') })].filter(Boolean).join(' · ') : 'What did you eat?', below: items('meals', d.meals && [...d.meals].sort((a, b) => MEAL_TYPES.indexOf(a.type) - MEAL_TYPES.indexOf(b.type)), (m) => `${esc(m.what)}<small>${[m.type, ...(m.calories ? [facts(m)] : m.tags.map((t) => t.toLowerCase()))].join(' · ')}</small>`) + mealPicks(d) })}
       ${row({ kind: 'water', name: 'Water', open: false, done: d.water >= g.water, value: `${d.water || 0} of ${plural(g.water, 'glass', 'glasses')}`, right: stepper('water', d.water, 'glass of water') })}
       ${row({ kind: 'steps', name: 'Steps', done: d.steps !== undefined, value: d.steps !== undefined ? `${fmt(d.steps)} of ${fmt(g.steps)}` : 'Copy from your phone or watch' })}
       ${row({ kind: 'breaks', name: 'Movement breaks', open: false, done: d.breaks, value: d.breaks ? `Got up and moved ${plural(d.breaks, 'time')}` : 'Stood, stretched, walked the halls', right: stepper('breaks', d.breaks, 'movement break') })}
@@ -295,7 +319,7 @@ const SHEETS = {
     },
     save: (f, x) => {
       const what = f.get('what').trim();
-      return what ? (d) => { d.meals = upsert(d.meals, { id: x?.id || newId(), type: f.get('type'), what, tags: f.getAll('tags') }); } : 'Type what you had.';
+      return what ? (d) => { d.meals = upsert(d.meals, { id: x?.id || newId(), type: f.get('type'), what, tags: f.getAll('tags'), ...(x?.what === what && { calories: x.calories, protein: x.protein }) }); } : 'Type what you had.';
     },
   },
   steps: {
@@ -386,10 +410,11 @@ function showVeryHigh(bp) {
 sheet.addEventListener('submit', (e) => {
   e.preventDefault();
   if (e.target.id === 'checkin') return saveCheckin(new FormData(e.target));
-  if (e.target.id === 'oura') {
-    const text = new FormData(e.target).get('oura');
-    if (importOura(text)) sheet.close();
-    else $('.error', sheet).textContent = 'No Oura sleep or steps were found in that text.';
+  if (e.target.id === 'paste') {
+    const text = new FormData(e.target).get('text');
+    const menu = e.target.dataset.kind === 'menu';
+    if (menu ? importMenu(text) : importOura(text)) sheet.close();
+    else $('.error', sheet).textContent = menu ? 'No dishes were found. Copy the list with its Breakfast, Lunch and Dinner titles.' : 'No Oura sleep or steps were found in that text.';
     return;
   }
   if (!open) return;
@@ -464,13 +489,41 @@ function importOura(text) {
   else toast('Already up to date with Oura');
   return true;
 }
+function pasteSheet(kind, title, help) {
+  sheet.innerHTML = `<form id="paste" data-kind="${kind}">${sheetHead(title)}<p>${help}</p>
+    <label><span class="sr">Pasted text</span><textarea name="text"></textarea></label><div class="sheet-foot"><p class="error" role="alert"></p><button class="btn main">Add to Daybook</button></div></form>`;
+  if (!sheet.open) sheet.showModal();
+}
 async function ouraPaste() {
   let text = '';
   try { text = await navigator.clipboard.readText(); } catch { /* She can paste into the box instead. */ }
   if (text && importOura(text)) return;
-  sheet.innerHTML = `<form id="oura">${sheetHead('Paste your Oura data')}<p>${text ? 'The copied text was not from the Daybook shortcut. Run the shortcut, then come back.' : 'Run the shortcut first. Then press and hold in the box and tap Paste.'}</p>
-    <label><span class="sr">Oura data</span><textarea name="oura"></textarea></label><div class="sheet-foot"><p class="error" role="alert"></p><button class="btn main">Add to Daybook</button></div></form>`;
-  if (!sheet.open) sheet.showModal();
+  pasteSheet('oura', 'Paste your Oura data', text ? 'The copied text was not from the Daybook shortcut. Run the shortcut, then come back.' : 'Run the shortcut first. Then press and hold in the box and tap Paste.');
+}
+
+function importMenu(text) {
+  const meals = parseMenu(text);
+  const n = Object.values(meals).flat().length;
+  if (!n) return false;
+  withUndo(`Added ${plural(n, 'choice')} for today`, () => { const ok = store.update((s) => { s.menu = { date: today, meals }; }); render(); return ok; });
+  return true;
+}
+// Picks up today's dishes when the plan has published them. A menu she pasted is left alone.
+async function fetchMenu() {
+  if (store.state.menu?.date === today) return;
+  try {
+    const answer = await fetch(MENU_URL, { credentials: 'omit', referrerPolicy: 'no-referrer' });
+    const menu = answer.ok ? cleanMenu(await answer.json()) : null;
+    if (menu?.date !== today || store.state.menu?.date === today) return;
+    store.update((s) => { s.menu = menu; });
+    if (tab === 'today' && !sheet.open) render();
+  } catch { /* Offline or nothing published. She can still paste the list. */ }
+}
+async function menuPaste() {
+  let text = '';
+  try { text = await navigator.clipboard.readText(); } catch { /* She can paste into the box instead. */ }
+  if (text && importMenu(text)) return;
+  pasteSheet('menu', 'Paste today’s menu', 'In your plan, copy the list under “Choose today’s food,” from Breakfast down to the last dish. Then press and hold in the box and tap Paste.');
 }
 const OURA_GUIDE = `<details><summary>Set it up once (about 10 minutes)</summary><ol>
   <li>In the Oura app, open the menu, then Settings, Data sharing, Apple Health. Turn on “Connect to Health” and allow Sleep and Steps.</li>
@@ -661,6 +714,8 @@ const ACTIONS = {
   backup,
   shareWeek,
   ouraPaste,
+  menuPaste,
+  useSafari: () => { store.update((s) => { s.useSafari = true; }); render(); },
   checkin: openCheckin,
   skipCheckin: () => { store.update((s) => { s.checkins.push({ date: today }); }); render(); },
   restore: () => $('#restore').click(),
@@ -697,7 +752,11 @@ main.addEventListener('click', (e) => {
 main.addEventListener('change', async (e) => {
   const t = e.target;
   if (t.dataset.med) saveDay((d) => { d.meds = t.checked ? [...(d.meds || []), t.dataset.med] : (d.meds || []).filter((m) => m !== t.dataset.med); });
-  else if (t.name === 'trendDays') { trendDays = Number(t.value); render(); }
+  else if (t.dataset.pick) {
+    const dish = mealChoices(store.state, selected, t.dataset.pick)[t.dataset.index];
+    pickOpen[t.dataset.pick] = true;
+    if (dish) saveDay((d) => toggleMeal(d, t.dataset.pick, dish, t.checked));
+  } else if (t.name === 'trendDays') { trendDays = Number(t.value); render(); }
   else if (t.name === 'pace') { const ok = store.update((s) => { s.pace = Number(t.value); }); render(); toast(ok ? 'Saved' : FULL); }
   else if (t.name === 'summaryDays') { summaryDays = Number(t.value); render(); }
   else if (t.matches('[data-name]')) toast(store.update((s) => { s.name = t.value; }) ? 'Saved' : FULL);
@@ -730,6 +789,7 @@ main.addEventListener('submit', (e) => {
   toast(ok ? `${isFood ? 'Food' : 'Medicine'} added` : FULL);
 });
 
+main.addEventListener('toggle', (e) => { if (e.target.dataset.group) pickOpen[e.target.dataset.group] = e.target.open; }, true);
 addEventListener('hashchange', route);
 addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installPrompt = e; if (!sheet.open) render(); });
 addEventListener('storage', (e) => { if (e.key === store.storageKey || e.key === null) { store.load(); render(); } });
@@ -737,14 +797,17 @@ let resizeTimer;
 addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(drawCharts, 150); });
 // When the app is opened again on a new day, move to the new day.
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden || dateKey() === today) return;
+  if (document.hidden) return;
+  if (dateKey() === today) { fetchMenu(); return; }
   const wasToday = selected === today;
   today = dateKey();
   if (wasToday && !sheet.open) selected = today;
   if (!sheet.open) render();
+  fetchMenu();
 });
 
 const readable = store.load();
 route();
+fetchMenu();
 if (readable === false) toast('Earlier entries could not be read. Restore a backup if you have one.');
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});

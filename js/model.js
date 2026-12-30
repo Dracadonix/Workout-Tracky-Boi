@@ -119,7 +119,7 @@ export function cleanDay(raw) {
     m = object(m);
     const what = text(m.what, 300);
     const type = pick(m.type, MEAL_TYPES);
-    return what && type ? { id: id(m.id), type, what, tags: MEAL_TAGS.filter((t) => list(m.tags).includes(t)) } : null;
+    return what && type ? { id: id(m.id), type, what, tags: MEAL_TAGS.filter((t) => list(m.tags).includes(t)), calories: num(m.calories, 1, 5000), protein: num(m.protein, 0, 400) } : null;
   }).filter(Boolean));
   put('exercise', list(raw.exercise).map((x) => {
     x = object(x);
@@ -133,8 +133,40 @@ export function cleanDay(raw) {
   return day;
 }
 
+// The dishes offered by the daily plan for one date.
+export function cleanMenu(raw) {
+  raw = object(raw);
+  if (!isDateKey(raw.date)) return null;
+  const meals = {};
+  for (const type of MEAL_TYPES) {
+    const dishes = list(object(raw.meals)[type]).map((x) => {
+      x = object(x);
+      const name = text(x.name, 300);
+      return name ? { name, calories: num(x.calories, 1, 5000), protein: num(x.protein, 0, 400) } : null;
+    }).filter(Boolean).slice(0, 12);
+    if (dishes.length) meals[type] = dishes;
+  }
+  return Object.keys(meals).length ? { date: raw.date, meals } : null;
+}
+
+// What she can tick for a meal: the plan's dishes for that day, then up to 3 she eats often.
+export function mealChoices(state, key, type) {
+  const planned = state.menu?.date === key ? state.menu.meals[type] || [] : [];
+  const have = new Set(planned.map((x) => x.name.toLowerCase()));
+  const usual = recentMeals(state, type, 12)
+    .filter((w) => !have.has(w.toLowerCase()) && !avoidMatches(state.avoid, w).length).slice(0, 3)
+    .map((name) => ({ name, calories: null, protein: null, usual: true }));
+  return [...planned, ...usual];
+}
+
+// Ticking a dish logs it. Unticking takes that one entry back.
+export function toggleMeal(day, type, dish, on) {
+  day.meals = (day.meals || []).filter((m) => !(m.type === type && m.what === dish.name));
+  if (on) day.meals.push({ id: newId(), type, what: dish.name, tags: dish.protein >= 20 ? ['Protein'] : [], calories: dish.calories, protein: dish.protein });
+}
+
 export function emptyState() {
-  return { version: 1, name: '', goals: { ...DEFAULT_GOALS }, meds: [], days: {}, lastBackup: null, welcomed: false, avoid: [], planLink: '', checkins: [], pace: 0, stepsChosen: false, oura: false };
+  return { version: 1, name: '', goals: { ...DEFAULT_GOALS }, meds: [], days: {}, lastBackup: null, welcomed: false, avoid: [], planLink: '', checkins: [], pace: 0, stepsChosen: false, oura: false, menu: null, useSafari: false };
 }
 
 export function cleanState(raw) {
@@ -163,6 +195,8 @@ export function cleanState(raw) {
   s.planLink = isPlanLink(raw.planLink) ? raw.planLink : '';
   s.pace = PACES.includes(raw.pace) ? raw.pace : 0;
   s.oura = raw.oura === true;
+  s.useSafari = raw.useSafari === true;
+  s.menu = cleanMenu(raw.menu);
   s.stepsChosen = raw.stepsChosen === true;
   s.checkins = list(raw.checkins).map((c) => {
     c = object(c);
