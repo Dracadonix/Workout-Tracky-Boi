@@ -3,7 +3,9 @@ import {
   dateKey, parseKey, addDays, weekOf, lastDays, sleepMinutes, cleanBp, newId, medsOn, isVeryHigh,
   dayValue, weekProgress, summarize, recentMeals, readBackup, emptyState,
   FEELS, isPlanLink, avoidMatches, habits, favorites, insights, suggestSteps, checkinDue, goalAfterCheckin, weekText,
+  PACES, liftText, lastLifts, readyForMore, weightTrend, caloriePlan,
 } from './model.js';
+import { parseOura, applyOura } from './oura.js';
 import * as store from './store.js';
 import { drawChart, shortDate } from './charts.js';
 
@@ -120,6 +122,24 @@ function checkinCard() {
   return '';
 }
 
+function weightCard() {
+  const s = store.state;
+  if (!s.pace) return '';
+  const plan = caloriePlan(s, selected);
+  const trend = weightTrend(s, today);
+  const amount = trend === null ? '' : `${fmt(Math.abs(trend), 1)} lb a week`;
+  const status = trend === null ? 'Weigh in once or twice a week to see your trend. It takes about two weeks.'
+    : trend < -2 ? `You are losing about ${amount}. That is faster than the 1 to 2 lb the CDC calls steady, so eat a little more and check with your doctor.`
+      : trend <= -0.1 ? `You are losing about ${amount}.${trend <= -s.pace * 0.8 ? ' Right on track.' : ''}`
+        : trend < 0.1 ? 'Your weight is holding steady.' : `Your weight is up about ${amount}. Building muscle and water can both do that.`;
+  return `<section class="notice"><h2>Lose ${s.pace} lb a week</h2><p>${status}</p>
+    ${plan ? `<p>Exercise ${weekOf(selected).includes(today) ? 'this week' : 'that week'} burned about <strong>${fmt(plan.burned)}</strong> of ${fmt(plan.goal)} calories. ${plan.food ? `Eating about <strong>${fmt(plan.food)}</strong> fewer a day over the week covers the rest.` : 'That covers the week without eating less.'}</p><p class="muted">These are estimates. Your weight trend is the better guide.</p>` : '<p>Log your weight once to see how exercise and food add up.</p>'}</section>`;
+}
+const again = () => {
+  const list = selected <= today ? favorites(store.state) : [];
+  return list.length ? `<div class="items"><p class="muted">Log again in one tap</p><div class="chips">${list.map((x, i) => `<button type="button" class="chip" data-again="${i}" data-fid="again-${i}">${esc(x.note || x.kind)}, ${x.miles ? `${fmt(x.miles, 2)} mi` : `${x.minutes} min`}</button>`).join('')}</div></div>` : '';
+};
+
 function viewToday() {
   const s = store.state;
   const d = s.days[selected] || {};
@@ -146,9 +166,11 @@ function viewToday() {
       <section class="goalbox"><h2>Exercise ${thisWeek ? 'this week' : 'that week'}</h2>
         <progress max="${g.exercise}" value="${Math.min(p.minutes, g.exercise)}" aria-label="Exercise minutes"></progress>
         <p><span><strong>${fmt(p.minutes)}</strong> of ${fmt(g.exercise)} minutes</span><span><strong>${p.strengthDays}</strong> of ${plural(g.strength, 'strength day')}</span>${p.miles ? `<span><strong>${fmt(p.miles, 1)}</strong> miles</span>` : ''}</p></section>
+      ${weightCard()}
     </div>
     ${welcomeCard() || checkinCard() || backupCard()}
     ${s.planLink && selected === today ? `<a class="btn main plan" href="${esc(s.planLink)}" target="_blank" rel="noopener">Open today’s workout and meal plan</a>` : ''}
+    ${s.oura && selected === today ? `<section class="notice"><h2>Sleep and steps from Oura</h2>${ouraButtons}</section>` : ''}
     <section class="part"><h2>Morning</h2>
       ${row({ kind: 'sleep', name: 'Sleep', done: slept, value: slept ? `${hours(slept / 60)}${d.sleep.quality ? ` · ${SCALES.quality[d.sleep.quality - 1].toLowerCase()}` : ''}` : 'How did you sleep last night?' })}
       ${meds.length ? row({
@@ -166,7 +188,7 @@ function viewToday() {
       ${row({ kind: 'breaks', name: 'Movement breaks', open: false, done: d.breaks, value: d.breaks ? `Got up and moved ${plural(d.breaks, 'time')}` : 'Stood, stretched, walked the halls', right: stepper('breaks', d.breaks, 'movement break') })}
     </section>
     <section class="part"><h2>Evening</h2>
-      ${row({ kind: 'exercise', name: 'Exercise', done: d.exercise, value: d.exercise ? plural(dayValue(s, selected, 'exercise'), 'minute') : 'Add a walk or workout', below: items('exercise', d.exercise, (x) => `${x.kind}, ${x.minutes} min<small>${[x.miles && `${fmt(x.miles, 2)} mi`, x.effort, esc(x.note)].filter(Boolean).join(' · ')}</small>`) })}
+      ${row({ kind: 'exercise', name: 'Exercise', done: d.exercise, value: d.exercise ? plural(dayValue(s, selected, 'exercise'), 'minute') : 'Add a walk or workout', below: items('exercise', d.exercise, (x) => `${x.kind}, ${x.minutes} min<small>${[x.miles && `${fmt(x.miles, 2)} mi`, x.effort, esc(x.note), ...x.lifts.map((l) => esc(liftText(l)))].filter(Boolean).join(' · ')}</small>`) + again() })}
       ${row({ kind: 'mood', name: 'How you feel', done: feel, value: feel || 'Mood, energy and stress' })}
       ${row({ kind: 'note', name: 'Note', done: d.note, value: d.note ? esc(d.note) : 'Anything worth remembering' })}
     </section></div>`;
@@ -189,13 +211,35 @@ function typed(f, name, lo, hi) {
 const now = () => new Date().toTimeString().slice(0, 5);
 const upsert = (list = [], entry) => (list.some((x) => x.id === entry.id) ? list.map((x) => (x.id === entry.id ? entry : x)) : [...list, entry]);
 
+const liftRow = (l = {}) => `<div class="lift">${field('lift', 'Move', 'maxlength="60" list="moves"', l.name)}
+  <div class="three">${field('lb', 'Pounds', 'inputmode="decimal" maxlength="6"', l.lb)}${field('sets', 'Sets', whole, l.sets || 3)}${field('reps', 'Reps', whole, l.reps || 10)}</div><p class="muted lift-hint"></p></div>`;
+// Picking a move she has done before fills in last time's numbers.
+function liftHint(rowEl) {
+  const last = lastLifts(store.state).find((l) => l.name.toLowerCase() === $('[name=lift]', rowEl).value.trim().toLowerCase());
+  $('.lift-hint', rowEl).textContent = last ? `Last time: ${last.sets} × ${last.reps}${last.lb ? ` at ${last.lb} lb` : ''}.${readyForMore(last) ? ` You are ready to try ${last.lb ? 'a little more weight' : 'a harder version'}.` : ' Add a rep or two when it feels easy.'}` : '';
+  if (last) for (const k of ['lb', 'sets', 'reps']) $(`[name=${k}]`, rowEl).value = last[k] ?? '';
+}
+function readLifts() {
+  const out = [];
+  for (const r of sheet.querySelectorAll('.lift')) {
+    const f = new Map(['lift', 'lb', 'sets', 'reps'].map((k) => [k, $(`[name=${k}]`, r).value]));
+    const name = f.get('lift').trim();
+    if (!name) continue;
+    const [lb, sets, reps] = [typed(f, 'lb', 0.5, 1000), typed(f, 'sets', 1, 20), typed(f, 'reps', 1, 200)];
+    if (Number.isNaN(lb) || !sets || !reps) return `Check the numbers for ${name}.`;
+    out.push({ name, lb, sets, reps });
+  }
+  return out;
+}
+
 // Each sheet has a body, and a save that returns an error message or changes the day.
 const SHEETS = {
   sleep: {
     title: 'Sleep',
     body: (d, x, h) => `<div class="pair">${field('bed', 'Went to bed', 'type="time" required', d.sleep?.bed || h.bed)}${field('wake', 'Woke up', 'type="time" required', d.sleep?.wake || h.wake)}</div>${scale('quality', 'How well did you sleep?', d.sleep?.quality)}`,
-    save: (f) => {
+    save: (f, _, x) => {
       const sleep = { bed: f.get('bed'), wake: f.get('wake'), quality: f.get('quality') };
+      if (x && x.bed === sleep.bed && x.wake === sleep.wake) sleep.asleep = x.asleep;
       return sleepMinutes(sleep) ? (d) => { d.sleep = sleep; } : 'Check the two times. They need to be different.';
     },
     clear: (d) => { delete d.sleep; }, has: (d) => d.sleep,
@@ -263,11 +307,21 @@ const SHEETS = {
   },
   exercise: {
     title: 'Exercise', list: 'exercise',
-    body: (d, x, h) => `${!x && favorites(store.state).length ? `<div><p class="label">Do it again</p><div class="chips">${favorites(store.state).map((v, i) => `<button type="button" class="chip" data-favorite="${i}">${esc(v.note)}</button>`).join('')}</div></div>` : ''}<fieldset><legend>What did you do?</legend>${chips('kind', h.kinds, x?.kind || h.kinds[0])}</fieldset>
+    body: (d, x, h) => `<fieldset><legend>What did you do?</legend>${chips('kind', h.kinds, x?.kind || h.kinds[0])}</fieldset>
       <div>${field('minutes', 'How many minutes?', `${whole} required`, x?.minutes || h.minutes[h.kinds[0]])}<div class="chips quick">${[10, 20, 30, 45, 60].map((n) => `<button type="button" class="chip" data-minutes="${n}" aria-label="${n} minutes">${n}</button>`).join('')}</div></div>
       <fieldset><legend>How hard was it?</legend>${chips('effort', EFFORTS, x?.effort || 'Medium')}</fieldset>
-      ${field('note', 'Route or details', 'maxlength="300" placeholder="Optional"', x?.note)}${field('miles', 'Miles', 'inputmode="decimal" maxlength="6" placeholder="Optional"', x?.miles)}`,
+      ${field('note', 'Route or details', 'maxlength="300" placeholder="Optional"', x?.note)}${field('miles', 'Miles', 'inputmode="decimal" maxlength="6" placeholder="Optional"', x?.miles)}
+      <fieldset id="lifts" hidden><legend>Strength moves (optional)</legend><p class="muted">Leave the weight empty for moves like planks.</p>
+        <datalist id="moves">${lastLifts(store.state).map((l) => `<option value="${esc(l.name)}"></option>`).join('')}</datalist>
+        <div id="lift-rows">${(x?.lifts || []).map(liftRow).join('')}</div><button type="button" class="btn" data-act="addLift">Add a move</button></fieldset>`,
     ready: (item) => {
+      const form = $('form', sheet);
+      const showLifts = () => { $('#lifts').hidden = form.elements.kind.value !== 'Strength'; };
+      showLifts();
+      form.addEventListener('change', (e) => {
+        if (e.target.name === 'kind') showLifts();
+        if (e.target.name === 'lift') liftHint(e.target.closest('.lift'));
+      });
       // Offer her usual length for each kind of exercise until she types her own.
       const usual = habits(store.state, today).minutes;
       const box = $('[name=minutes]', sheet);
@@ -281,7 +335,9 @@ const SHEETS = {
       if (!minutes) return 'Type the minutes, from 1 to 600.';
       const miles = typed(f, 'miles', 0.1, 100);
       if (Number.isNaN(miles)) return 'Check the miles. They should be between 0.1 and 100.';
-      return (d) => { d.exercise = upsert(d.exercise, { id: x?.id || newId(), kind: f.get('kind'), minutes, effort: f.get('effort'), miles, note: f.get('note') }); };
+      const lifts = f.get('kind') === 'Strength' ? readLifts() : [];
+      if (typeof lifts === 'string') return lifts;
+      return (d) => { d.exercise = upsert(d.exercise, { id: x?.id || newId(), kind: f.get('kind'), minutes, effort: f.get('effort'), miles, note: f.get('note'), lifts }); };
     },
   },
   mood: {
@@ -328,8 +384,14 @@ function showVeryHigh(bp) {
 sheet.addEventListener('submit', (e) => {
   e.preventDefault();
   if (e.target.id === 'checkin') return saveCheckin(new FormData(e.target));
+  if (e.target.id === 'oura') {
+    const text = new FormData(e.target).get('oura');
+    if (importOura(text)) sheet.close();
+    else $('.error', sheet).textContent = 'No Oura sleep or steps were found in that text.';
+    return;
+  }
   if (!open) return;
-  const result = SHEETS[open.kind].save(new FormData(e.target), open.item);
+  const result = SHEETS[open.kind].save(new FormData(e.target), open.item, store.state.days[open.key]?.sleep);
   if (typeof result === 'string') { $('.error', sheet).textContent = result; return; }
   if (!saveDay(result, open.key)) { $('.error', sheet).textContent = FULL; return; }
   open = null;
@@ -343,12 +405,7 @@ sheet.addEventListener('click', (e) => {
   if (!b) return;
   if (b.dataset.act === 'close') sheet.close();
   if (b.dataset.minutes) sheet.querySelector('[name=minutes]').value = b.dataset.minutes;
-  if (b.dataset.favorite) {
-    const x = favorites(store.state)[b.dataset.favorite];
-    const el = $('form', sheet).elements;
-    el.kind.value = x.kind; el.effort.value = x.effort; el.minutes.value = x.minutes; el.note.value = x.note; el.miles.value = x.miles || '';
-    el.minutes.dispatchEvent(new Event('input'));
-  }
+  if (b.dataset.act === 'addLift') { $('#lift-rows').insertAdjacentHTML('beforeend', liftRow()); $('.lift:last-child [name=lift]', sheet).focus(); }
   if (b.dataset.recent) {
     const box = sheet.querySelector('[name=what]');
     box.value = b.dataset.recent;
@@ -387,6 +444,42 @@ function saveCheckin(f) {
     return ok;
   });
 }
+
+// ---------- Oura ----------
+
+const RUN_SHORTCUT = 'shortcuts://run-shortcut?name=Daybook';
+const ouraButtons = '<div class="actions"><a class="btn" href="' + RUN_SHORTCUT + '">1. Get Oura data</a><button type="button" class="btn main" data-act="ouraPaste" data-fid="oura">2. Paste it here</button></div>';
+function importOura(text) {
+  const found = parseOura(text);
+  if (!Object.keys(found.sleep).length && !Object.keys(found.steps).length) return false;
+  let n;
+  withUndo('Up to date with Oura', () => {
+    const ok = store.update((s) => { n = applyOura(s, found, today); s.oura = true; });
+    render();
+    return ok;
+  });
+  if (n.nights || n.days) $('span', toastBox).textContent = `Added ${[n.nights && plural(n.nights, 'night'), n.days && `steps for ${plural(n.days, 'day')}`].filter(Boolean).join(' and ')}`;
+  else toast('Already up to date with Oura');
+  return true;
+}
+async function ouraPaste() {
+  let text = '';
+  try { text = await navigator.clipboard.readText(); } catch { /* She can paste into the box instead. */ }
+  if (text && importOura(text)) return;
+  sheet.innerHTML = `<form id="oura">${sheetHead('Paste your Oura data')}<p>${text ? 'The copied text was not from the Daybook shortcut. Run the shortcut, then come back.' : 'Run the shortcut first. Then press and hold in the box and tap Paste.'}</p>
+    <label><span class="sr">Oura data</span><textarea name="oura"></textarea></label><div class="sheet-foot"><p class="error" role="alert"></p><button class="btn main">Add to Daybook</button></div></form>`;
+  if (!sheet.open) sheet.showModal();
+}
+const OURA_GUIDE = `<details><summary>Set it up once (about 10 minutes)</summary><ol>
+  <li>In the Oura app, open the menu, then Settings, Data sharing, Apple Health. Turn on “Connect to Health” and allow Sleep and Steps.</li>
+  <li>Open the Shortcuts app, tap +, and name the new shortcut <b>Daybook</b>.</li>
+  <li>Add the action <b>Find Health Samples</b>. Set Type to Steps, Start Date to the last 7 days, Source to Oura, and Group By to Day.</li>
+  <li>Add <b>Repeat with Each</b> for those samples. Inside it add a <b>Text</b> action: type <code>Steps |</code>, insert the Repeat Item’s Start Date, type <code>|</code>, and insert its Value.</li>
+  <li>After End Repeat, add <b>Find Health Samples</b> again. Set Type to Sleep, Start Date to the last 7 days, and Source to Oura. Do not group it.</li>
+  <li>Add <b>Repeat with Each</b> for those. Inside it add a <b>Text</b> action: <code>Sleep |</code> Start Date <code>|</code> End Date <code>|</code> Value.</li>
+  <li>After End Repeat, add one more <b>Text</b> action. Insert the first Repeat Results, start a new line, and insert the second.</li>
+  <li>Add <b>Copy to Clipboard</b>. Run it once and allow it to read Health.</li></ol>
+  <p class="muted">Names can differ a little between iPhone versions. Dates need to include the time.</p></details>`;
 
 // ---------- trends ----------
 
@@ -485,10 +578,13 @@ function viewSettings() {
       <form class="inline" data-form="avoid"><label><span class="label">Add one</span><input name="avoid" data-fid="avoid-add" maxlength="60" autocomplete="off"></label><button class="btn main">Add</button></form></section>
     <section class="block"><h2>Check-ins on your iPhone</h2><p>Add a daily reminder to your calendar. Tap one, then tap Add. You can change the time in Calendar.</p>
       <div class="actions"><a class="btn" href="reminders/morning.ics" target="_blank">Morning, 7:00</a><a class="btn" href="reminders/midday.ics" target="_blank">School days, 12:30</a><a class="btn" href="reminders/evening.ics" target="_blank">Evening, 8:00</a></div></section>
+    <section class="block"><h2>Oura Ring</h2><p>Bring in sleep and steps from the last 7 days. Anything you typed yourself is kept.</p>${ouraButtons}${OURA_GUIDE}</section>
     <section class="block"><h2>Daily workout and meal plan</h2>
       <label><span class="label">Link to your Google Doc</span><input data-plan data-fid="plan" type="url" maxlength="399" autocomplete="off" value="${esc(s.planLink)}"></label>
       <p class="muted">The plan cannot see what you log here. Share your week, then paste it into the box at the top of the plan so the next one can fit you better.</p>
       <div><button type="button" class="btn" data-act="shareWeek">Share my week</button></div></section>
+    <section class="block"><h2>Weight goal</h2><fieldset><legend>Pounds to lose each week</legend><div class="chips">${PACES.map((n) => `<label class="chip"><input type="radio" name="pace" value="${n}" data-fid="pace-${n}" ${n === s.pace ? 'checked' : ''}><span>${n || 'No goal'}</span></label>`).join('')}</div></fieldset>
+      <p class="muted">Losing 1 lb takes a gap of roughly 3,500 calories, from eating less, moving more or both. Protein and strength training help keep muscle. Talk with a doctor first if you take medicine or have a health condition.</p></section>
     <section class="block"><h2>Goals</h2>
       <div class="pair">${goal('exercise', 'Exercise minutes a week')}${goal('strength', 'Strength days a week')}${goal('steps', 'Steps a day')}${goal('sleep', 'Hours of sleep')}${goal('water', 'Glasses of water a day')}</div>
       <p class="muted">These start at a level for someone already active. The CDC’s minimum for adults is 150 minutes and 2 strength days a week. Check with a doctor before a big change.</p></section>
@@ -561,6 +657,7 @@ const ACTIONS = {
   notes: () => { includeNotes = !includeNotes; render(); },
   backup,
   shareWeek,
+  ouraPaste,
   checkin: openCheckin,
   skipCheckin: () => { store.update((s) => { s.checkins.push({ date: today }); }); render(); },
   restore: () => $('#restore').click(),
@@ -576,7 +673,10 @@ main.addEventListener('click', (e) => {
     if (b.classList.contains('round')) main.querySelector(`[data-fid="open-${d.open}"]`)?.focus({ preventScroll: true });
     openSheet(d.open, d.id);
   } else if (d.step) saveDay((day) => { day[d.field] = (day[d.field] || 0) + Number(d.step); });
-  else if (d.day) { selected = d.day === 'today' ? today : d.day; render(); }
+  else if (d.again) {
+    const x = favorites(store.state)[d.again];
+    withUndo(`${x.note || x.kind} logged`, () => saveDay((day) => { day.exercise = [...(day.exercise || []), { ...x, id: newId() }]; }));
+  } else if (d.day) { selected = d.day === 'today' ? today : d.day; render(); }
   else if (d.week) { const k = addDays(selected, Number(d.week)); selected = k > today ? today : k; render(); }
   else if (d.steps) withUndo('Goal changed', () => { const ok = store.update((s) => { s.goals.steps = Number(d.steps); }); render(); return ok; });
   else if (d.unavoid) withUndo('Food removed', () => { const ok = store.update((s) => { s.avoid.splice(Number(d.unavoid), 1); }); render(); return ok; });
@@ -595,6 +695,7 @@ main.addEventListener('change', async (e) => {
   const t = e.target;
   if (t.dataset.med) saveDay((d) => { d.meds = t.checked ? [...(d.meds || []), t.dataset.med] : (d.meds || []).filter((m) => m !== t.dataset.med); });
   else if (t.name === 'trendDays') { trendDays = Number(t.value); render(); }
+  else if (t.name === 'pace') { const ok = store.update((s) => { s.pace = Number(t.value); }); render(); toast(ok ? 'Saved' : FULL); }
   else if (t.name === 'summaryDays') { summaryDays = Number(t.value); render(); }
   else if (t.matches('[data-name]')) toast(store.update((s) => { s.name = t.value; }) ? 'Saved' : FULL);
   else if (t.matches('[data-plan]')) {
@@ -605,7 +706,7 @@ main.addEventListener('change', async (e) => {
     const k = t.dataset.goal;
     const [lo, hi] = GOAL_LIMITS[k];
     const n = Number(t.value.replace(/[,\s]/g, ''));
-    if (n >= lo && n <= hi) toast(store.update((s) => { s.goals[k] = n; }) ? 'Saved' : FULL);
+    if (n >= lo && n <= hi) toast(store.update((s) => { s.goals[k] = n; if (k === 'steps') s.stepsChosen = true; }) ? 'Saved' : FULL);
     else toast(`That goal can be from ${fmt(lo)} to ${fmt(hi)}`);
     t.value = store.state.goals[k];
   } else if (t.id === 'restore' && t.files[0]) {

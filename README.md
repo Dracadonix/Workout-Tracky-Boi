@@ -4,7 +4,9 @@ A private daily wellness tracker for iPhone. It logs sleep, medicines, blood pre
 
 - **Private.** Entries are stored only on the phone. There is no account and no server.
 - **Learns.** It fills in usual bedtimes, workouts and meals, points out patterns, and suggests goals that fit what is really logged.
+- **Supports goals.** An optional weekly weight goal, a strength log that says when to add weight, and one-tap logging of regular workouts.
 - **Checks in.** A weekly check-in adjusts the exercise goal, and calendar reminders can be added in Settings.
+- **Oura.** Sleep and steps come in through Apple Health with an iPhone Shortcut. The steps to build it are in Settings.
 - **For the doctor.** One page of averages and readings to print or save as a PDF.
 
 This repository is public. Never commit anyone's name, birth date, health details or backup files.
@@ -33,7 +35,8 @@ npm test
 | `js/model.js` | Dates, cleaning, summaries and learning. No page code, covered by tests |
 | `js/store.js` | Saving to the device |
 | `js/app.js` | Pages and entry forms |
+| `js/oura.js` | Reading Oura sleep and steps copied by an iPhone Shortcut |
 | `js/charts.js` | Trend charts |
 | `sw.js` | Offline use. Add new files to its list |
 
-The app is not a medical device. The very high blood pressure warning (above 180 or above 120) follows the [American Heart Association](https://www.heart.org/en/health-topics/high-blood-pressure/the-facts-about-high-blood-pressure/high-bp-top-10), and the minimum exercise advice is from the [CDC](https://www.cdc.gov/physical-activity-basics/guidelines/adults.html). The font is Atkinson Hyperlegible Next, under the Open Font License.
+The app is not a medical device. The very high blood pressure warning (above 180 or above 120) follows the [American Heart Association](https://www.heart.org/en/health-topics/high-blood-pressure/the-facts-about-high-blood-pressure/high-bp-top-10), and the minimum exercise advice is from the [CDC](https://www.cdc.gov/physical-activity-basics/guidelines/adults.html). The weight goal stops at 2 lb a week, the top of the CDC's [steady range](https://www.cdc.gov/healthy-weight-growth/losing-weight). Exercise calories are estimates. The font is Atkinson Hyperlegible Next, under the Open Font License.
