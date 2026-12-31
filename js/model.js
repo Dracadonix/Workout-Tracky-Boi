@@ -133,6 +133,14 @@ export function cleanDay(raw) {
   return day;
 }
 
+// How to make a dish. Without both amounts and steps it is not worth opening.
+function cleanRecipe(raw) {
+  raw = object(raw);
+  const lines = (v, length, most) => list(v).map((w) => text(w, length)).filter(Boolean).slice(0, most);
+  const items = lines(raw.items, 200, 40);
+  const steps = lines(raw.steps, 600, 30);
+  return items.length && steps.length ? { serves: num(raw.serves, 1, 50), minutes: num(raw.minutes, 1, 1440), items, steps } : null;
+}
 // Dishes by meal, from the daily plan or its larger set.
 function cleanDishes(raw, limit) {
   const meals = {};
@@ -141,7 +149,8 @@ function cleanDishes(raw, limit) {
       x = object(x);
       const name = text(x.name, 300);
       const ingredients = list(x.ingredients).map((w) => text(w, 60)).filter(Boolean).slice(0, 30);
-      return name ? { name, calories: num(x.calories, 1, 5000), protein: num(x.protein, 0, 400), ...(ingredients.length && { ingredients }) } : null;
+      const recipe = cleanRecipe(x.recipe);
+      return name ? { name, calories: num(x.calories, 1, 5000), protein: num(x.protein, 0, 400), ...(ingredients.length && { ingredients }), ...(recipe && { recipe }) } : null;
     }).filter(Boolean).slice(0, limit);
     if (dishes.length) meals[type] = dishes;
   }
@@ -152,12 +161,12 @@ export function cleanMenu(raw) {
   raw = object(raw);
   if (!isDateKey(raw.date)) return null;
   const meals = cleanDishes(raw.meals, 12);
-  return Object.keys(meals).length ? { date: raw.date, meals } : null;
+  return Object.keys(meals).length ? { date: raw.date, meals, ...(raw.pasted === true && { pasted: true }) } : null;
 }
 // The larger set that Shuffle draws from. It has no date.
 export const cleanMore = (raw) => cleanDishes(object(raw).meals, 80);
 
-export const dishRisks = (avoid, dish) => avoidMatches(avoid, [dish.name, ...(dish.ingredients || [])].join(', '));
+export const dishRisks = (avoid, dish) => avoidMatches(avoid, [dish.name, ...(dish.ingredients || []), ...(dish.recipe?.items || [])].join(', '));
 
 function cleanShuffle(raw) {
   raw = object(raw);
@@ -182,8 +191,9 @@ export function mealChoices(state, key, type) {
   const dishes = offered(state, key, type);
   const have = new Set(dishes.map((x) => x.name.toLowerCase()));
   const usual = recentMeals(state, type, 12)
-    .filter((w) => !have.has(w.toLowerCase()) && !avoidMatches(state.avoid, w).length).slice(0, 3)
-    .map((name) => ({ name, calories: null, protein: null, usual: true }));
+    .filter((w) => !have.has(w.toLowerCase()))
+    .map((name) => ({ calories: null, protein: null, ...(state.more[type] || []).find((x) => x.name === name), name, usual: true }))
+    .filter((x) => !dishRisks(state.avoid, x).length).slice(0, 3);
   return [...dishes, ...usual];
 }
 
