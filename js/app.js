@@ -494,9 +494,10 @@ function importOura(text) {
 function recipeSheet(dish) {
   const r = dish.recipe;
   const risky = dishRisks(store.state.avoid, dish);
-  const about = [r.serves && `Serves ${r.serves}`, r.minutes && hours(r.minutes / 60), facts(dish) && `${facts(dish)}${r.serves > 1 ? ' per serving' : ''}`].filter(Boolean).join(' · ');
+  const about = [r.serves && `Serves ${r.serves}`, r.minutes && (r.minutes < 60 ? `${r.minutes} min` : hours(r.minutes / 60)), facts(dish) && `${facts(dish)}${r.serves > 1 ? ' per serving' : ''}`].filter(Boolean).join(' · ');
   sheet.innerHTML = `<form class="recipe">${sheetHead(esc(dish.name))}${about ? `<p class="muted">${about}</p>` : ''}
     ${risky.length ? `<div class="alert" role="alert"><strong>May contain ${esc(risky.join(' and '))}</strong><p>This is on your list of foods to avoid.</p></div>` : ''}
+    <p class="label-note"><strong>Check the labels</strong> on packaged foods${store.state.avoid.length ? ` for ${esc(store.state.avoid.join(', '))}` : ' for anything you avoid'}.</p>
     <h3>What you need</h3><ul>${r.items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
     <h3>What to do</h3><ol>${r.steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol></form>`;
   sheet.showModal();
