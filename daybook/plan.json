@@ -1,0 +1,216 @@
+{
+ "v": 1,
+ "date": "2026-12-31",
+ "meals": {
+  "Breakfast": [
+   {
+    "name": "Berry overnight oats",
+    "tags": [
+     "Protein",
+     "Fruit or vegetables",
+     "Whole grains"
+    ],
+    "ingredients": [
+     "rolled oats",
+     "milk",
+     "Greek yogurt",
+     "berries",
+     "walnuts",
+     "honey"
+    ],
+    "calories": 420,
+    "protein": 27
+   },
+   {
+    "name": "Spinach and tomato scramble",
+    "tags": [
+     "Protein",
+     "Fruit or vegetables",
+     "Whole grains"
+    ],
+    "ingredients": [
+     "eggs",
+     "cottage cheese",
+     "spinach",
+     "cherry tomatoes",
+     "olive oil",
+     "whole-grain bread",
+     "black pepper"
+    ],
+    "calories": 390,
+    "protein": 29
+   },
+   {
+    "name": "Apple and peanut butter toast with yogurt",
+    "tags": [
+     "Protein",
+     "Fruit or vegetables",
+     "Whole grains"
+    ],
+    "ingredients": [
+     "whole-grain bread",
+     "peanut butter",
+     "apple",
+     "Greek yogurt",
+     "cinnamon"
+    ],
+    "calories": 390,
+    "protein": 25
+   }
+  ],
+  "Lunch": [
+   {
+    "name": "Turkey and avocado wrap",
+    "tags": [
+     "Protein",
+     "Fruit or vegetables",
+     "Whole grains"
+    ],
+    "ingredients": [
+     "whole-wheat tortilla",
+     "avocado",
+     "sliced turkey",
+     "lettuce",
+     "cucumber"
+    ],
+    "calories": 380,
+    "protein": 26
+   },
+   {
+    "name": "Chickpea, tuna and cucumber salad",
+    "tags": [
+     "Protein",
+     "Fruit or vegetables"
+    ],
+    "ingredients": [
+     "chickpeas",
+     "tuna",
+     "cucumber",
+     "cherry tomatoes",
+     "feta",
+     "olive oil",
+     "lemon juice"
+    ],
+    "calories": 380,
+    "protein": 25
+   },
+   {
+    "name": "Chicken, vegetable and lentil soup",
+    "tags": [
+     "Protein",
+     "Fruit or vegetables"
+    ],
+    "ingredients": [
+     "lentils",
+     "chicken breast",
+     "diced tomatoes",
+     "vegetable broth",
+     "carrot",
+     "onion",
+     "olive oil",
+     "cumin"
+    ],
+    "calories": 360,
+    "protein": 35
+   }
+  ],
+  "Dinner": [
+   {
+    "name": "Lemon salmon with green beans",
+    "tags": [
+     "Protein",
+     "Fruit or vegetables",
+     "Whole grains"
+    ],
+    "ingredients": [
+     "salmon",
+     "green beans",
+     "olive oil",
+     "lemon",
+     "dill",
+     "brown rice"
+    ],
+    "calories": 490,
+    "protein": 34
+   },
+   {
+    "name": "One-pan chicken and vegetables",
+    "tags": [
+     "Protein",
+     "Fruit or vegetables"
+    ],
+    "ingredients": [
+     "chicken breast",
+     "broccoli",
+     "sweet potato",
+     "olive oil",
+     "paprika",
+     "garlic powder"
+    ],
+    "calories": 370,
+    "protein": 42
+   },
+   {
+    "name": "Turkey and black bean tacos",
+    "tags": [
+     "Protein",
+     "Fruit or vegetables",
+     "Whole grains"
+    ],
+    "ingredients": [
+     "ground turkey",
+     "black beans",
+     "bell pepper",
+     "onion",
+     "corn tortillas",
+     "olive oil",
+     "chili powder",
+     "avocado",
+     "salsa"
+    ],
+    "calories": 490,
+    "protein": 30
+   }
+  ],
+  "Snack": [
+   {
+    "name": "Plain Greek yogurt and a banana",
+    "tags": [
+     "Protein",
+     "Fruit or vegetables"
+    ],
+    "ingredients": [
+     "Greek yogurt",
+     "banana"
+    ],
+    "calories": 205,
+    "protein": 18
+   },
+   {
+    "name": "Cottage cheese and berries",
+    "tags": [
+     "Protein",
+     "Fruit or vegetables"
+    ],
+    "ingredients": [
+     "cottage cheese",
+     "berries"
+    ],
+    "calories": 175,
+    "protein": 19
+   },
+   {
+    "name": "Almonds and an orange",
+    "tags": [
+     "Fruit or vegetables"
+    ],
+    "ingredients": [
+     "almonds",
+     "orange"
+    ],
+    "calories": 230,
+    "protein": 7
+   }
+  ]
+ }
+}
