@@ -133,30 +133,86 @@ export function cleanDay(raw) {
   return day;
 }
 
+// Dishes by meal, from the daily plan or its larger set.
+function cleanDishes(raw, limit) {
+  const meals = {};
+  for (const type of MEAL_TYPES) {
+    const dishes = list(object(raw)[type]).map((x) => {
+      x = object(x);
+      const name = text(x.name, 300);
+      const ingredients = list(x.ingredients).map((w) => text(w, 60)).filter(Boolean).slice(0, 30);
+      return name ? { name, calories: num(x.calories, 1, 5000), protein: num(x.protein, 0, 400), ...(ingredients.length && { ingredients }) } : null;
+    }).filter(Boolean).slice(0, limit);
+    if (dishes.length) meals[type] = dishes;
+  }
+  return meals;
+}
 // The dishes offered by the daily plan for one date.
 export function cleanMenu(raw) {
   raw = object(raw);
   if (!isDateKey(raw.date)) return null;
-  const meals = {};
-  for (const type of MEAL_TYPES) {
-    const dishes = list(object(raw.meals)[type]).map((x) => {
-      x = object(x);
-      const name = text(x.name, 300);
-      return name ? { name, calories: num(x.calories, 1, 5000), protein: num(x.protein, 0, 400) } : null;
-    }).filter(Boolean).slice(0, 12);
-    if (dishes.length) meals[type] = dishes;
-  }
+  const meals = cleanDishes(raw.meals, 12);
   return Object.keys(meals).length ? { date: raw.date, meals } : null;
 }
+// The larger set that Shuffle draws from. It has no date.
+export const cleanMore = (raw) => cleanDishes(object(raw).meals, 80);
 
-// What she can tick for a meal: the plan's dishes for that day, then up to 3 she eats often.
+export const dishRisks = (avoid, dish) => avoidMatches(avoid, [dish.name, ...(dish.ingredients || [])].join(', '));
+
+function cleanShuffle(raw) {
+  raw = object(raw);
+  if (!isDateKey(raw.date)) return null;
+  const names = (o) => Object.fromEntries(MEAL_TYPES.map((t) => [t, list(object(o)[t]).map((n) => text(n, 300)).filter(Boolean).slice(0, 100)]).filter(([, l]) => l.length));
+  return { date: raw.date, shown: names(raw.shown), seen: names(raw.seen) };
+}
+
+const plannedFor = (state, key, type) => (state.menu?.date === key ? state.menu.meals[type] || [] : []);
+// The plan's dishes for that day, or the ones Shuffle put in their place.
+function offered(state, key, type) {
+  const planned = plannedFor(state, key, type);
+  const names = state.shuffle?.date === key ? state.shuffle.shown[type] : null;
+  if (!names) return planned;
+  const all = [...planned, ...(state.more[type] || [])];
+  const shown = names.map((n) => all.find((x) => x.name === n)).filter(Boolean);
+  return shown.length ? shown : planned;
+}
+
+// What she can tick for a meal: the offered dishes, then up to 3 she eats often.
 export function mealChoices(state, key, type) {
-  const planned = state.menu?.date === key ? state.menu.meals[type] || [] : [];
-  const have = new Set(planned.map((x) => x.name.toLowerCase()));
+  const dishes = offered(state, key, type);
+  const have = new Set(dishes.map((x) => x.name.toLowerCase()));
   const usual = recentMeals(state, type, 12)
     .filter((w) => !have.has(w.toLowerCase()) && !avoidMatches(state.avoid, w).length).slice(0, 3)
     .map((name) => ({ name, calories: null, protein: null, usual: true }));
-  return [...planned, ...usual];
+  return [...dishes, ...usual];
+}
+
+// Dishes Shuffle could bring in: not on show now, and without her foods to avoid.
+export function shuffleOptions(state, key, type) {
+  const taken = new Set(mealChoices(state, key, type).map((x) => x.name.toLowerCase()));
+  return [...plannedFor(state, key, type), ...(state.more[type] || [])].filter((x) => {
+    const name = x.name.toLowerCase();
+    if (taken.has(name) || dishRisks(state.avoid, x).length) return false;
+    return taken.add(name);
+  });
+}
+
+// Swaps the dishes she has not ticked for others, going through the whole set before repeating.
+export function shuffleMeal(state, key, type, random = Math.random) {
+  const options = shuffleOptions(state, key, type);
+  if (!options.length) return false;
+  if (state.shuffle?.date !== key) state.shuffle = { date: key, shown: {}, seen: {} };
+  const now = offered(state, key, type);
+  const ticked = new Set((state.days[key]?.meals || []).filter((m) => m.type === type).map((m) => m.what));
+  const seen = new Set([...(state.shuffle.seen[type] || []), ...now.map((x) => x.name)]);
+  const order = options.map((x) => ({ x, old: seen.has(x.name), r: random() })).sort((a, b) => a.old - b.old || a.r - b.r).map((o) => o.x);
+  const started = order.some((x) => seen.has(x.name)) && order.filter((x) => !seen.has(x.name)).length < now.filter((x) => !ticked.has(x.name)).length;
+  const next = now.map((x) => (ticked.has(x.name) ? x : order.shift() || x));
+  // With everything ticked there is nothing to swap, so add one more to look at.
+  if (next.every((x, i) => x === now[i])) next.push(order.shift());
+  state.shuffle.shown[type] = next.map((x) => x.name);
+  state.shuffle.seen[type] = started ? next.map((x) => x.name) : [...new Set([...seen, ...next.map((x) => x.name)])];
+  return true;
 }
 
 // Ticking a dish logs it. Unticking takes that one entry back.
@@ -166,7 +222,7 @@ export function toggleMeal(day, type, dish, on) {
 }
 
 export function emptyState() {
-  return { version: 1, name: '', goals: { ...DEFAULT_GOALS }, meds: [], days: {}, lastBackup: null, welcomed: false, avoid: [], planLink: '', checkins: [], pace: 0, stepsChosen: false, oura: false, menu: null, useSafari: false };
+  return { version: 1, name: '', goals: { ...DEFAULT_GOALS }, meds: [], days: {}, lastBackup: null, welcomed: false, avoid: [], planLink: '', checkins: [], pace: 0, stepsChosen: false, oura: false, menu: null, more: {}, shuffle: null, useSafari: false };
 }
 
 export function cleanState(raw) {
@@ -197,6 +253,8 @@ export function cleanState(raw) {
   s.oura = raw.oura === true;
   s.useSafari = raw.useSafari === true;
   s.menu = cleanMenu(raw.menu);
+  s.more = cleanMore({ meals: raw.more });
+  s.shuffle = cleanShuffle(raw.shuffle);
   s.stepsChosen = raw.stepsChosen === true;
   s.checkins = list(raw.checkins).map((c) => {
     c = object(c);
