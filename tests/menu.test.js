@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { parseMenu } from '../js/menu.js';
-import { cleanState, cleanMenu, cleanMore, shuffleMeal, shuffleOptions, mealChoices, toggleMeal, cleanDay } from '../js/model.js';
+import { cleanState, cleanMenu, cleanMore, shuffleMeal, shuffleOptions, dishRisks, mealChoices, toggleMeal, cleanDay } from '../js/model.js';
 
 const COPIED = `Choose today's food
 Breakfast
@@ -88,4 +88,26 @@ test('with everything ticked shuffle adds one, and with no other dishes it does 
   assert.deepEqual(shuffleOptions(s, '2026-12-30', 'Dinner'), []);
   assert.equal(shuffleMeal(s, '2026-12-30', 'Dinner'), false);
   assert.deepEqual(cleanMore('junk'), {});
+});
+
+test('recipes need amounts and steps, and their amounts count as ingredients', () => {
+  const raw = (recipe) => ({ date: '2026-12-31', meals: { Lunch: [{ name: 'Bowl', ingredients: ['rice'], recipe }] } });
+  const good = cleanMenu(raw({ serves: 2, minutes: 15, items: ['1 cup rice', '1 tbsp tahini'], steps: ['Cook.', 7, 'Serve.'] })).meals.Lunch[0];
+  assert.deepEqual(good.recipe, { serves: 2, minutes: 15, items: ['1 cup rice', '1 tbsp tahini'], steps: ['Cook.', 'Serve.'] });
+  assert.deepEqual(dishRisks(['sesame'], good), ['sesame']);
+  assert.equal(cleanMenu(raw({ items: ['rice'] })).meals.Lunch[0].recipe, undefined);
+  assert.equal(cleanMenu(raw('x')).meals.Lunch[0].recipe, undefined);
+});
+
+test('a usual meal from the larger set keeps its recipe, and a pasted menu stays marked', () => {
+  const recipe = { items: ['1 cod fillet'], steps: ['Bake.'] };
+  const s = cleanState({
+    menu: { date: '2026-12-31', pasted: true, meals: { Dinner: [{ name: 'Soup' }] } },
+    more: { Dinner: [{ name: 'Baked cod', calories: 380, recipe }] },
+    days: { '2026-12-30': { meals: [{ type: 'Dinner', what: 'Baked cod' }] } },
+  });
+  assert.equal(s.menu.pasted, true);
+  const usual = mealChoices(s, '2026-12-31', 'Dinner')[1];
+  assert.equal(usual.usual, true);
+  assert.deepEqual(usual.recipe.steps, ['Bake.']);
 });

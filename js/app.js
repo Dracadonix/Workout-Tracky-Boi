@@ -7,7 +7,7 @@ import {
 } from './model.js';
 import { parseOura, applyOura } from './oura.js';
 import { parseMenu } from './menu.js';
-import { PLAN_LINK, MENU_URL, MORE_URL } from './config.js';
+import { PLAN_LINK, RECIPES_LINK, MENU_URL, MORE_URL } from './config.js';
 import * as store from './store.js';
 import { drawChart, shortDate } from './charts.js';
 
@@ -151,7 +151,7 @@ function safariCard() {
     <div><button type="button" class="btn" data-act="useSafari">I use it in Safari</button></div></section>`;
 }
 const total = (list, k) => list.reduce((a, m) => a + (m[k] || 0), 0);
-const facts = (m) => [m.calories && `${fmt(m.calories)} calories`, m.protein && `${m.protein} g protein`].filter(Boolean).join(' · ');
+const facts = (m) => [m.calories && `${fmt(m.calories)} calories`, m.protein && `${m.protein}\u00a0g protein`].filter(Boolean).join(' · ');
 const pickOpen = {};
 function mealPicks(d) {
   const s = store.state;
@@ -161,9 +161,9 @@ function mealPicks(d) {
   if (selected !== today && s.menu?.date !== selected) return '';
   return `<div class="items picks">${groups.map(([type, list]) => `<details data-group="${type}" ${pickOpen[type] ?? type === next ? 'open' : ''}><summary>${type} choices</summary><div class="stack">${list.map((x, i) => {
     const risky = dishRisks(s.avoid, x);
-    return `<label class="check"><input type="checkbox" data-pick="${type}" data-index="${i}" data-fid="pick-${type}-${i}" ${d.meals?.some((m) => m.type === type && m.what === x.name) ? 'checked' : ''}><span>${esc(x.name)}<small>${x.usual ? 'You had this before' : facts(x)}</small>${x.ingredients ? `<small>Made with ${esc(x.ingredients.join(', '))}</small>` : ''}${risky.length ? `<small class="error">May contain ${esc(risky.join(' and '))}</small>` : ''}</span></label>`;
+    return `<div class="dish"><label class="check"><input type="checkbox" data-pick="${type}" data-index="${i}" data-fid="pick-${type}-${i}" ${d.meals?.some((m) => m.type === type && m.what === x.name) ? 'checked' : ''}><span>${esc(x.name)}<small>${x.usual ? 'You had this before' : facts(x)}</small>${x.ingredients && !x.recipe ? `<small>Made with ${esc(x.ingredients.join(', '))}</small>` : ''}${risky.length ? `<small class="error">May contain ${esc(risky.join(' and '))}</small>` : ''}</span></label>${x.recipe ? `<button type="button" class="btn" data-recipe="${type}" data-index="${i}" data-fid="recipe-${type}-${i}" aria-label="Recipe for ${esc(x.name)}">Recipe</button>` : ''}</div>`;
   }).join('')}${selected === today && shuffleOptions(s, selected, type).length ? `<button type="button" class="btn" data-shuffle="${type}" data-fid="shuffle-${type}" aria-label="Shuffle ${type.toLowerCase()} choices">${icon('shuffle')}Shuffle</button>` : ''}
-    ${selected === today && s.shuffle?.date === today && s.shuffle.shown[type] ? `<p class="muted">For the steps, see “More recipes” in <a href="${esc(s.planLink || PLAN_LINK)}" target="_blank" rel="noopener">your plan</a>.</p>` : ''}</div></details>`).join('')}
+    ${selected === today && s.shuffle?.date === today && s.shuffle.shown[type] && list.some((x) => !x.usual && !x.recipe) ? `<p class="muted">For the steps, open <a href="${esc(s.planLink || RECIPES_LINK)}" target="_blank" rel="noopener">your plan</a> at the “More recipes” tab.</p>` : ''}</div></details>`).join('')}
     ${selected === today ? `<div><button type="button" class="btn" data-act="menuPaste" data-fid="menu">Paste today’s menu</button></div>` : ''}</div>`;
 }
 
@@ -491,6 +491,18 @@ function importOura(text) {
   else toast('Already up to date with Oura');
   return true;
 }
+function recipeSheet(dish) {
+  const r = dish.recipe;
+  const risky = dishRisks(store.state.avoid, dish);
+  const about = [r.serves && `Serves ${r.serves}`, r.minutes && (r.minutes < 60 ? `${r.minutes} min` : hours(r.minutes / 60)), facts(dish) && `${facts(dish)}${r.serves > 1 ? ' per serving' : ''}`].filter(Boolean).join(' · ');
+  sheet.innerHTML = `<form class="recipe">${sheetHead(esc(dish.name))}${about ? `<p class="muted">${about}</p>` : ''}
+    ${risky.length ? `<div class="alert" role="alert"><strong>May contain ${esc(risky.join(' and '))}</strong><p>This is on your list of foods to avoid.</p></div>` : ''}
+    <p class="label-note"><strong>Check the labels</strong> on packaged foods${store.state.avoid.length ? ` for ${esc(store.state.avoid.join(', '))}` : ' for anything you avoid'}.</p>
+    <h3>What you need</h3><ul>${r.items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+    <h3>What to do</h3><ol>${r.steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol></form>`;
+  sheet.showModal();
+  sheet.scrollTop = 0;
+}
 function pasteSheet(kind, title, help) {
   sheet.innerHTML = `<form id="paste" data-kind="${kind}">${sheetHead(title)}<p>${help}</p>
     <label><span class="sr">Pasted text</span><textarea name="text"></textarea></label><div class="sheet-foot"><p class="error" role="alert"></p><button class="btn main">Add to Daybook</button></div></form>`;
@@ -507,16 +519,17 @@ function importMenu(text) {
   const meals = parseMenu(text);
   const n = Object.values(meals).flat().length;
   if (!n) return false;
-  withUndo(`Added ${plural(n, 'choice')} for today`, () => { const ok = store.update((s) => { s.menu = { date: today, meals }; }); render(); return ok; });
+  withUndo(`Added ${plural(n, 'choice')} for today`, () => { const ok = store.update((s) => { s.menu = { date: today, meals, pasted: true }; }); render(); return ok; });
   return true;
 }
 // Picks up today's dishes when the plan has published them. A menu she pasted is left alone.
 async function fetchMenu() {
-  if (store.state.menu?.date === today) return;
+  const kept = () => store.state.menu?.date === today && store.state.menu.pasted;
+  if (kept()) return;
   try {
     const answer = await fetch(MENU_URL, { credentials: 'omit', referrerPolicy: 'no-referrer' });
     const menu = answer.ok ? cleanMenu(await answer.json()) : null;
-    if (menu?.date !== today || store.state.menu?.date === today) return;
+    if (menu?.date !== today || kept() || JSON.stringify(menu) === JSON.stringify(store.state.menu)) return;
     store.update((s) => { s.menu = menu; });
     if (tab === 'today' && !sheet.open) render();
   } catch { /* Offline or nothing published. She can still paste the list. */ }
@@ -750,6 +763,9 @@ main.addEventListener('click', (e) => {
   else if (d.again) {
     const x = favorites(store.state)[d.again];
     withUndo(`${x.note || x.kind} logged`, () => saveDay((day) => { day.exercise = [...(day.exercise || []), { ...x, id: newId() }]; }));
+  } else if (d.recipe) {
+    const dish = mealChoices(store.state, selected, d.recipe)[d.index];
+    if (dish?.recipe) recipeSheet(dish);
   } else if (d.shuffle) {
     pickOpen[d.shuffle] = true;
     const ok = store.update((s) => { shuffleMeal(s, today, d.shuffle); });

@@ -195,3 +195,8 @@ code { background: var(--main-soft); padding: 0 .3em; border-radius: .3em; white
 .picks .stack { gap: .4rem; }
 .btn[data-shuffle] { display: flex; align-items: center; justify-content: center; gap: .5rem; }
 .picks a { color: var(--main); font-weight: 600; }
+.dish { display: flex; align-items: center; gap: .5rem; border-radius: .6rem; background: var(--surface); padding-right: .6rem; }
+.dish .check { flex: 1; min-width: 0; }
+.recipe h3 { margin: .5rem 0 0; }
+.recipe ul, .recipe ol { margin: 0; padding-left: 1.5rem; display: grid; gap: .6rem; }
+.label-note { border-left: 4px solid var(--main); padding-left: .8rem; }
