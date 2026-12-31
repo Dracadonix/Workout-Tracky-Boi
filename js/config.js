@@ -4,3 +4,6 @@ export const PLAN_LINK = 'https://docs.google.com/document/d/1_FWcWva_m8HyCwiAn4
 
 // Where the daily plan may publish its dishes. If nothing is there, the app works the same without it.
 export const MENU_URL = 'https://raw.githubusercontent.com/Dracadonix/Workout-Tracky-Boi/claude/project-thread-9p0kzv/daybook/plan.json';
+
+// A larger set of dishes for the Shuffle button, published the same way.
+export const MORE_URL = MENU_URL.replace('plan.json', 'more.json');

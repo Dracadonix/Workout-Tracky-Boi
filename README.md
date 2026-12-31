@@ -6,7 +6,7 @@ A private daily wellness tracker for iPhone. It logs sleep, medicines, blood pre
 - **Learns.** It fills in usual bedtimes, workouts and meals, points out patterns, and suggests goals that fit what is really logged.
 - **Supports goals.** An optional weekly weight goal, a strength log that says when to add weight, and one-tap logging of regular workouts.
 - **Checks in.** A weekly check-in adjusts the exercise goal, and calendar reminders can be added in Settings.
-- **Works with the daily plan.** One tap opens the plan, and its food list can be pasted in as check marks that log a meal.
+- **Works with the daily plan.** One tap opens the plan, and its dishes appear as check marks that log a meal. Shuffle swaps in other dishes, and leaves out foods to avoid.
 - **Oura.** Sleep and steps come in through Apple Health with an iPhone Shortcut. The steps to build it are in Settings.
 - **For the doctor.** One page of averages and readings to print or save as a PDF.
 

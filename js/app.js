@@ -3,11 +3,11 @@ import {
   dateKey, parseKey, addDays, weekOf, lastDays, sleepMinutes, cleanBp, newId, medsOn, isVeryHigh,
   dayValue, weekProgress, summarize, recentMeals, readBackup, emptyState,
   FEELS, cleanMenu, isPlanLink, avoidMatches, habits, favorites, insights, suggestSteps, checkinDue, goalAfterCheckin, weekText,
-  PACES, mealChoices, toggleMeal, liftText, lastLifts, readyForMore, weightTrend, caloriePlan,
+  PACES, mealChoices, toggleMeal, shuffleOptions, shuffleMeal, dishRisks, cleanMore, liftText, lastLifts, readyForMore, weightTrend, caloriePlan,
 } from './model.js';
 import { parseOura, applyOura } from './oura.js';
 import { parseMenu } from './menu.js';
-import { PLAN_LINK, MENU_URL } from './config.js';
+import { PLAN_LINK, MENU_URL, MORE_URL } from './config.js';
 import * as store from './store.js';
 import { drawChart, shortDate } from './charts.js';
 
@@ -24,6 +24,7 @@ const clock = (t) => { const [h, m] = t.split(':'); return `${h % 12 || 12}:${m}
 const longDate = (k) => parseKey(k).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
 
 const ICONS = {
+  shuffle: '<path d="M4 7h3l9 10h4M4 17h3l2.500-2.800M13.500 9.800 16 7h4M17.500 4.500 20 7l-2.500 2.500M17.500 14.500 20 17l-2.500 2.500"/>',
   today: '<path d="M5 5h14v15H5zM5 10h14M9 3v4M15 3v4"/>',
   trends: '<path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/>',
   summary: '<path d="M7 3h7l4 4v14H7zM10 12h5M10 16h5"/>',
@@ -159,9 +160,10 @@ function mealPicks(d) {
   const groups = MEAL_TYPES.map((type) => [type, mealChoices(s, selected, type)]).filter(([, list]) => list.length);
   if (selected !== today && s.menu?.date !== selected) return '';
   return `<div class="items picks">${groups.map(([type, list]) => `<details data-group="${type}" ${pickOpen[type] ?? type === next ? 'open' : ''}><summary>${type} choices</summary><div class="stack">${list.map((x, i) => {
-    const risky = avoidMatches(s.avoid, x.name);
-    return `<label class="check"><input type="checkbox" data-pick="${type}" data-index="${i}" data-fid="pick-${type}-${i}" ${d.meals?.some((m) => m.type === type && m.what === x.name) ? 'checked' : ''}><span>${esc(x.name)}<small>${x.usual ? 'You had this before' : facts(x)}</small>${risky.length ? `<small class="error">May contain ${esc(risky.join(' and '))}</small>` : ''}</span></label>`;
-  }).join('')}</div></details>`).join('')}
+    const risky = dishRisks(s.avoid, x);
+    return `<label class="check"><input type="checkbox" data-pick="${type}" data-index="${i}" data-fid="pick-${type}-${i}" ${d.meals?.some((m) => m.type === type && m.what === x.name) ? 'checked' : ''}><span>${esc(x.name)}<small>${x.usual ? 'You had this before' : facts(x)}</small>${x.ingredients ? `<small>Made with ${esc(x.ingredients.join(', '))}</small>` : ''}${risky.length ? `<small class="error">May contain ${esc(risky.join(' and '))}</small>` : ''}</span></label>`;
+  }).join('')}${selected === today && shuffleOptions(s, selected, type).length ? `<button type="button" class="btn" data-shuffle="${type}" data-fid="shuffle-${type}" aria-label="Shuffle ${type.toLowerCase()} choices">${icon('shuffle')}Shuffle</button>` : ''}
+    ${selected === today && s.shuffle?.date === today && s.shuffle.shown[type] ? `<p class="muted">For the steps, see “More recipes” in <a href="${esc(s.planLink || PLAN_LINK)}" target="_blank" rel="noopener">your plan</a>.</p>` : ''}</div></details>`).join('')}
     ${selected === today ? `<div><button type="button" class="btn" data-act="menuPaste" data-fid="menu">Paste today’s menu</button></div>` : ''}</div>`;
 }
 
@@ -519,6 +521,20 @@ async function fetchMenu() {
     if (tab === 'today' && !sheet.open) render();
   } catch { /* Offline or nothing published. She can still paste the list. */ }
 }
+// The larger set that Shuffle draws from. The last good copy stays if this fails.
+let moreRead = '';
+async function fetchMore() {
+  if (moreRead === today) return;
+  try {
+    const answer = await fetch(MORE_URL, { credentials: 'omit', referrerPolicy: 'no-referrer' });
+    const more = answer.ok ? cleanMore(await answer.json()) : {};
+    if (!Object.keys(more).length) return;
+    moreRead = today;
+    if (JSON.stringify(more) === JSON.stringify(store.state.more)) return;
+    store.update((s) => { s.more = more; });
+    if (tab === 'today' && !sheet.open) render();
+  } catch { /* Offline or nothing published. */ }
+}
 async function menuPaste() {
   let text = '';
   try { text = await navigator.clipboard.readText(); } catch { /* She can paste into the box instead. */ }
@@ -734,6 +750,11 @@ main.addEventListener('click', (e) => {
   else if (d.again) {
     const x = favorites(store.state)[d.again];
     withUndo(`${x.note || x.kind} logged`, () => saveDay((day) => { day.exercise = [...(day.exercise || []), { ...x, id: newId() }]; }));
+  } else if (d.shuffle) {
+    pickOpen[d.shuffle] = true;
+    const ok = store.update((s) => { shuffleMeal(s, today, d.shuffle); });
+    render();
+    toast(ok ? `New ${d.shuffle.toLowerCase()} choices` : FULL);
   } else if (d.day) { selected = d.day === 'today' ? today : d.day; render(); }
   else if (d.week) { const k = addDays(selected, Number(d.week)); selected = k > today ? today : k; render(); }
   else if (d.steps) withUndo('Goal changed', () => { const ok = store.update((s) => { s.goals.steps = Number(d.steps); }); render(); return ok; });
@@ -798,16 +819,18 @@ addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setT
 // When the app is opened again on a new day, move to the new day.
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) return;
-  if (dateKey() === today) { fetchMenu(); return; }
+  if (dateKey() === today) { fetchMenu(); fetchMore(); return; }
   const wasToday = selected === today;
   today = dateKey();
   if (wasToday && !sheet.open) selected = today;
   if (!sheet.open) render();
   fetchMenu();
+  fetchMore();
 });
 
 const readable = store.load();
 route();
 fetchMenu();
+fetchMore();
 if (readable === false) toast('Earlier entries could not be read. Restore a backup if you have one.');
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
