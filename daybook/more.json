@@ -18,19 +18,21 @@
     ],
     "calories": 410,
     "protein": 28,
-    "serves": 1,
-    "minutes": 5,
-    "amounts": [
-     "3/4 cup plain nonfat Greek yogurt",
-     "1/2 cup 2% milk",
-     "1 cup frozen blueberries",
-     "1 tablespoon almond butter",
-     "1/4 cup rolled oats"
-    ],
-    "steps": [
-     "Blend everything until smooth.",
-     "Add a splash of water if it is too thick."
-    ]
+    "recipe": {
+     "serves": 1,
+     "minutes": 5,
+     "items": [
+      "3/4 cup plain nonfat Greek yogurt",
+      "1/2 cup 2% milk",
+      "1 cup frozen blueberries",
+      "1 tablespoon almond butter",
+      "1/4 cup rolled oats"
+     ],
+     "steps": [
+      "Blend everything until smooth.",
+      "Add a splash of water if it is too thick."
+     ]
+    }
    },
    {
     "name": "Peach and pecan cottage cheese bowl",
@@ -46,18 +48,20 @@
     ],
     "calories": 340,
     "protein": 27,
-    "serves": 1,
-    "minutes": 5,
-    "amounts": [
-     "1 cup low-fat cottage cheese",
-     "1 peach",
-     "2 tablespoons chopped pecans",
-     "a pinch of cinnamon"
-    ],
-    "steps": [
-     "Slice the peach over the cottage cheese.",
-     "Top with the pecans and cinnamon."
-    ]
+    "recipe": {
+     "serves": 1,
+     "minutes": 5,
+     "items": [
+      "1 cup low-fat cottage cheese",
+      "1 peach",
+      "2 tablespoons chopped pecans",
+      "a pinch of cinnamon"
+     ],
+     "steps": [
+      "Slice the peach over the cottage cheese.",
+      "Top with the pecans and cinnamon."
+     ]
+    }
    },
    {
     "name": "Pepper and mushroom omelet",
@@ -76,21 +80,23 @@
     ],
     "calories": 370,
     "protein": 31,
-    "serves": 1,
-    "minutes": 12,
-    "amounts": [
-     "2 eggs",
-     "1/2 cup pasteurized liquid egg whites",
-     "1/2 cup chopped bell pepper",
-     "1/4 cup sliced mushrooms",
-     "1 teaspoon olive oil",
-     "1 slice whole-grain bread"
-    ],
-    "steps": [
-     "Cook the pepper and mushrooms in the oil over medium heat for 4 minutes.",
-     "Pour in the beaten eggs and whites and cook until fully set, 4 to 5 minutes.",
-     "Fold and serve with the toasted bread."
-    ]
+    "recipe": {
+     "serves": 1,
+     "minutes": 12,
+     "items": [
+      "2 eggs",
+      "1/2 cup pasteurized liquid egg whites",
+      "1/2 cup chopped bell pepper",
+      "1/4 cup sliced mushrooms",
+      "1 teaspoon olive oil",
+      "1 slice whole-grain bread"
+     ],
+     "steps": [
+      "Cook the pepper and mushrooms in the oil over medium heat for 4 minutes.",
+      "Pour in the beaten eggs and whites and cook until fully set, 4 to 5 minutes.",
+      "Fold and serve with the toasted bread."
+     ]
+    }
    },
    {
     "name": "Strawberry and oat parfait",
@@ -108,19 +114,21 @@
     ],
     "calories": 330,
     "protein": 29,
-    "serves": 1,
-    "minutes": 8,
-    "amounts": [
-     "1 cup plain nonfat Greek yogurt",
-     "1 cup sliced strawberries",
-     "1/4 cup rolled oats",
-     "1 tablespoon pumpkin seeds",
-     "1 teaspoon honey"
-    ],
-    "steps": [
-     "Toast the oats in a dry pan over medium heat for 3 to 4 minutes, stirring.",
-     "Layer the yogurt, strawberries and oats, then top with the pumpkin seeds and honey."
-    ]
+    "recipe": {
+     "serves": 1,
+     "minutes": 8,
+     "items": [
+      "1 cup plain nonfat Greek yogurt",
+      "1 cup sliced strawberries",
+      "1/4 cup rolled oats",
+      "1 tablespoon pumpkin seeds",
+      "1 teaspoon honey"
+     ],
+     "steps": [
+      "Toast the oats in a dry pan over medium heat for 3 to 4 minutes, stirring.",
+      "Layer the yogurt, strawberries and oats, then top with the pumpkin seeds and honey."
+     ]
+    }
    },
    {
     "name": "Black bean and egg breakfast tacos",
@@ -138,20 +146,22 @@
     ],
     "calories": 420,
     "protein": 26,
-    "serves": 1,
-    "minutes": 10,
-    "amounts": [
-     "2 corn tortillas",
-     "2 eggs",
-     "1/2 cup canned black beans",
-     "2 tablespoons shredded cheddar",
-     "2 tablespoons salsa"
-    ],
-    "steps": [
-     "Warm the drained, rinsed beans in a nonstick pan.",
-     "Add the beaten eggs and stir until fully set.",
-     "Fill the warmed tortillas and top with the cheddar and salsa."
-    ]
+    "recipe": {
+     "serves": 1,
+     "minutes": 10,
+     "items": [
+      "2 corn tortillas",
+      "2 eggs",
+      "1/2 cup canned black beans",
+      "2 tablespoons shredded cheddar",
+      "2 tablespoons salsa"
+     ],
+     "steps": [
+      "Warm the drained, rinsed beans in a nonstick pan.",
+      "Add the beaten eggs and stir until fully set.",
+      "Fill the warmed tortillas and top with the cheddar and salsa."
+     ]
+    }
    },
    {
     "name": "Banana oat pancakes with yogurt",
@@ -169,20 +179,22 @@
     ],
     "calories": 460,
     "protein": 29,
-    "serves": 1,
-    "minutes": 15,
-    "amounts": [
-     "1 banana",
-     "2 eggs",
-     "1/3 cup rolled oats",
-     "1/2 cup plain nonfat Greek yogurt",
-     "1 teaspoon canola oil"
-    ],
-    "steps": [
-     "Blend the banana, eggs and oats.",
-     "Cook small pancakes in the oil over medium-low heat, 2 to 3 minutes a side, until set in the middle.",
-     "Serve with the yogurt."
-    ]
+    "recipe": {
+     "serves": 1,
+     "minutes": 15,
+     "items": [
+      "1 banana",
+      "2 eggs",
+      "1/3 cup rolled oats",
+      "1/2 cup plain nonfat Greek yogurt",
+      "1 teaspoon canola oil"
+     ],
+     "steps": [
+      "Blend the banana, eggs and oats.",
+      "Cook small pancakes in the oil over medium-low heat, 2 to 3 minutes a side, until set in the middle.",
+      "Serve with the yogurt."
+     ]
+    }
    },
    {
     "name": "Smoked salmon toast with an orange",
@@ -200,20 +212,22 @@
     ],
     "calories": 310,
     "protein": 27,
-    "serves": 1,
-    "minutes": 5,
-    "amounts": [
-     "3 ounces smoked salmon",
-     "1/4 cup low-fat cottage cheese",
-     "1 slice whole-grain bread",
-     "1/4 cucumber",
-     "1 orange"
-    ],
-    "steps": [
-     "Toast the bread and spread it with the cottage cheese.",
-     "Top with sliced cucumber and the salmon.",
-     "Eat the orange on the side."
-    ]
+    "recipe": {
+     "serves": 1,
+     "minutes": 5,
+     "items": [
+      "3 ounces smoked salmon",
+      "1/4 cup low-fat cottage cheese",
+      "1 slice whole-grain bread",
+      "1/4 cucumber",
+      "1 orange"
+     ],
+     "steps": [
+      "Toast the bread and spread it with the cottage cheese.",
+      "Top with sliced cucumber and the salmon.",
+      "Eat the orange on the side."
+     ]
+    }
    },
    {
     "name": "Turkey and Swiss breakfast sandwich",
@@ -229,18 +243,20 @@
     ],
     "calories": 350,
     "protein": 28,
-    "serves": 1,
-    "minutes": 10,
-    "amounts": [
-     "1 whole-wheat English muffin",
-     "1 egg",
-     "2 ounces sliced turkey",
-     "1 slice Swiss cheese"
-    ],
-    "steps": [
-     "Cook the egg in a nonstick pan until the yolk is firm.",
-     "Toast the muffin and fill it with the turkey, egg and cheese."
-    ]
+    "recipe": {
+     "serves": 1,
+     "minutes": 10,
+     "items": [
+      "1 whole-wheat English muffin",
+      "1 egg",
+      "2 ounces sliced turkey",
+      "1 slice Swiss cheese"
+     ],
+     "steps": [
+      "Cook the egg in a nonstick pan until the yolk is firm.",
+      "Toast the muffin and fill it with the turkey, egg and cheese."
+     ]
+    }
    },
    {
     "name": "Creamy pear oatmeal",
@@ -258,20 +274,22 @@
     ],
     "calories": 380,
     "protein": 26,
-    "serves": 1,
-    "minutes": 10,
-    "amounts": [
-     "1/2 cup rolled oats",
-     "1 cup 2% milk",
-     "1/2 cup pasteurized liquid egg whites",
-     "1/2 pear",
-     "a pinch of cinnamon"
-    ],
-    "steps": [
-     "Simmer the oats in the milk for 5 minutes.",
-     "Lower the heat, slowly stir in the egg whites, and keep stirring for 2 to 3 minutes until thick and steaming.",
-     "Top with the chopped pear and cinnamon."
-    ]
+    "recipe": {
+     "serves": 1,
+     "minutes": 10,
+     "items": [
+      "1/2 cup rolled oats",
+      "1 cup 2% milk",
+      "1/2 cup pasteurized liquid egg whites",
+      "1/2 pear",
+      "a pinch of cinnamon"
+     ],
+     "steps": [
+      "Simmer the oats in the milk for 5 minutes.",
+      "Lower the heat, slowly stir in the egg whites, and keep stirring for 2 to 3 minutes until thick and steaming.",
+      "Top with the chopped pear and cinnamon."
+     ]
+    }
    },
    {
     "name": "Tofu and spinach scramble",
@@ -290,21 +308,23 @@
     ],
     "calories": 350,
     "protein": 26,
-    "serves": 1,
-    "minutes": 12,
-    "amounts": [
-     "7 ounces firm tofu",
-     "1/2 cup chopped bell pepper",
-     "1 cup spinach",
-     "1 teaspoon olive oil",
-     "1/4 teaspoon turmeric",
-     "1 slice whole-grain bread"
-    ],
-    "steps": [
-     "Cook the pepper in the oil over medium heat for 3 minutes.",
-     "Crumble in the drained tofu with the turmeric and cook for 5 minutes.",
-     "Stir in the spinach until it wilts and serve with the toasted bread."
-    ]
+    "recipe": {
+     "serves": 1,
+     "minutes": 12,
+     "items": [
+      "7 ounces firm tofu",
+      "1/2 cup chopped bell pepper",
+      "1 cup spinach",
+      "1 teaspoon olive oil",
+      "1/4 teaspoon turmeric",
+      "1 slice whole-grain bread"
+     ],
+     "steps": [
+      "Cook the pepper in the oil over medium heat for 3 minutes.",
+      "Crumble in the drained tofu with the turmeric and cook for 5 minutes.",
+      "Stir in the spinach until it wilts and serve with the toasted bread."
+     ]
+    }
    },
    {
     "name": "Raspberry ricotta toast",
@@ -320,17 +340,19 @@
     ],
     "calories": 460,
     "protein": 27,
-    "serves": 1,
-    "minutes": 5,
-    "amounts": [
-     "2/3 cup part-skim ricotta",
-     "2 slices whole-grain bread",
-     "1/2 cup raspberries"
-    ],
-    "steps": [
-     "Toast the bread and spread it with the ricotta.",
-     "Top with the raspberries."
-    ]
+    "recipe": {
+     "serves": 1,
+     "minutes": 5,
+     "items": [
+      "2/3 cup part-skim ricotta",
+      "2 slices whole-grain bread",
+      "1/2 cup raspberries"
+     ],
+     "steps": [
+      "Toast the bread and spread it with the ricotta.",
+      "Top with the raspberries."
+     ]
+    }
    },
    {
     "name": "Zucchini and feta egg cups",
@@ -346,20 +368,22 @@
     ],
     "calories": 340,
     "protein": 26,
-    "serves": 1,
-    "minutes": 30,
-    "amounts": [
-     "3 eggs",
-     "1/2 cup grated zucchini",
-     "1/4 cup crumbled feta",
-     "1/2 cup halved cherry tomatoes"
-    ],
-    "steps": [
-     "Heat the oven to 350°F and grease 3 muffin cups.",
-     "Squeeze the zucchini dry and mix it with the beaten eggs, feta and tomatoes.",
-     "Bake for 18 to 22 minutes, until fully set.",
-     "They keep for 3 days in the refrigerator."
-    ]
+    "recipe": {
+     "serves": 1,
+     "minutes": 30,
+     "items": [
+      "3 eggs",
+      "1/2 cup grated zucchini",
+      "1/4 cup crumbled feta",
+      "1/2 cup halved cherry tomatoes"
+     ],
+     "steps": [
+      "Heat the oven to 350°F and grease 3 muffin cups.",
+      "Squeeze the zucchini dry and mix it with the beaten eggs, feta and tomatoes.",
+      "Bake for 18 to 22 minutes, until fully set.",
+      "They keep for 3 days in the refrigerator."
+     ]
+    }
    }
   ],
   "Lunch": [
@@ -379,20 +403,22 @@
     ],
     "calories": 430,
     "protein": 38,
-    "serves": 1,
-    "minutes": 10,
-    "amounts": [
-     "4 ounces cooked chicken breast",
-     "2 cups mixed greens",
-     "1/2 apple",
-     "2 tablespoons chopped walnuts",
-     "2 teaspoons olive oil",
-     "1 tablespoon lemon juice"
-    ],
-    "steps": [
-     "Slice the chicken and apple over the greens.",
-     "Add the walnuts and toss with the oil and lemon juice."
-    ]
+    "recipe": {
+     "serves": 1,
+     "minutes": 10,
+     "items": [
+      "4 ounces cooked chicken breast",
+      "2 cups mixed greens",
+      "1/2 apple",
+      "2 tablespoons chopped walnuts",
+      "2 teaspoons olive oil",
+      "1 tablespoon lemon juice"
+     ],
+     "steps": [
+      "Slice the chicken and apple over the greens.",
+      "Add the walnuts and toss with the oil and lemon juice."
+     ]
+    }
    },
    {
     "name": "Tuna stuffed avocado with an orange",
@@ -410,21 +436,23 @@
     ],
     "calories": 360,
     "protein": 31,
-    "serves": 1,
-    "minutes": 8,
-    "amounts": [
-     "1 can (5 ounces) tuna in water",
-     "1/2 avocado",
-     "1/4 cup plain nonfat Greek yogurt",
-     "1 stalk celery",
-     "1 tablespoon lemon juice",
-     "1 orange"
-    ],
-    "steps": [
-     "Mix the drained tuna with the yogurt, chopped celery and lemon juice.",
-     "Spoon it into the avocado.",
-     "Eat the orange on the side."
-    ]
+    "recipe": {
+     "serves": 1,
+     "minutes": 8,
+     "items": [
+      "1 can (5 ounces) tuna in water",
+      "1/2 avocado",
+      "1/4 cup plain nonfat Greek yogurt",
+      "1 stalk celery",
+      "1 tablespoon lemon juice",
+      "1 orange"
+     ],
+     "steps": [
+      "Mix the drained tuna with the yogurt, chopped celery and lemon juice.",
+      "Spoon it into the avocado.",
+      "Eat the orange on the side."
+     ]
+    }
    },
    {
     "name": "Egg salad sandwich",
@@ -442,20 +470,22 @@
     ],
     "calories": 380,
     "protein": 26,
-    "serves": 1,
-    "minutes": 15,
-    "amounts": [
-     "2 eggs",
-     "1/4 cup plain nonfat Greek yogurt",
-     "1 teaspoon Dijon mustard",
-     "2 slices whole-grain bread",
-     "2 leaves lettuce"
-    ],
-    "steps": [
-     "Boil the eggs for 11 minutes, then cool and peel them.",
-     "Mash with the yogurt and mustard.",
-     "Fill the bread with the egg salad and lettuce."
-    ]
+    "recipe": {
+     "serves": 1,
+     "minutes": 15,
+     "items": [
+      "2 eggs",
+      "1/4 cup plain nonfat Greek yogurt",
+      "1 teaspoon Dijon mustard",
+      "2 slices whole-grain bread",
+      "2 leaves lettuce"
+     ],
+     "steps": [
+      "Boil the eggs for 11 minutes, then cool and peel them.",
+      "Mash with the yogurt and mustard.",
+      "Fill the bread with the egg salad and lettuce."
+     ]
+    }
    },
    {
     "name": "Shrimp and mango salad",
@@ -473,20 +503,22 @@
     ],
     "calories": 370,
     "protein": 37,
-    "serves": 1,
-    "minutes": 10,
-    "amounts": [
-     "5 ounces cooked shrimp",
-     "2 cups mixed greens",
-     "1/2 cup diced mango",
-     "1/4 avocado",
-     "2 teaspoons olive oil",
-     "1 tablespoon lime juice"
-    ],
-    "steps": [
-     "Put the shrimp, mango and sliced avocado on the greens.",
-     "Dress with the oil and lime juice."
-    ]
+    "recipe": {
+     "serves": 1,
+     "minutes": 10,
+     "items": [
+      "5 ounces cooked shrimp",
+      "2 cups mixed greens",
+      "1/2 cup diced mango",
+      "1/4 avocado",
+      "2 teaspoons olive oil",
+      "1 tablespoon lime juice"
+     ],
+     "steps": [
+      "Put the shrimp, mango and sliced avocado on the greens.",
+      "Dress with the oil and lime juice."
+     ]
+    }
    },
    {
     "name": "Chicken and quinoa burrito bowl",
@@ -503,19 +535,21 @@
     ],
     "calories": 380,
     "protein": 38,
-    "serves": 1,
-    "minutes": 10,
-    "amounts": [
-     "3 ounces cooked chicken breast",
-     "1/2 cup cooked quinoa",
-     "1/2 cup canned black beans",
-     "1/4 cup salsa"
-    ],
-    "steps": [
-     "Drain and rinse the beans.",
-     "Warm the chicken, quinoa and beans until steaming hot.",
-     "Top with the salsa."
-    ]
+    "recipe": {
+     "serves": 1,
+     "minutes": 10,
+     "items": [
+      "3 ounces cooked chicken breast",
+      "1/2 cup cooked quinoa",
+      "1/2 cup canned black beans",
+      "1/4 cup salsa"
+     ],
+     "steps": [
+      "Drain and rinse the beans.",
+      "Warm the chicken, quinoa and beans until steaming hot.",
+      "Top with the salsa."
+     ]
+    }
    },
    {
     "name": "Turkey, white bean and kale soup",
@@ -533,21 +567,23 @@
     ],
     "calories": 370,
     "protein": 31,
-    "serves": 2,
-    "minutes": 30,
-    "amounts": [
-     "8 ounces 93% lean ground turkey",
-     "1 can (15 ounces) white beans",
-     "2 cups low-sodium vegetable broth",
-     "1 carrot",
-     "2 cups chopped kale",
-     "1 teaspoon olive oil"
-    ],
-    "steps": [
-     "Brown the turkey and chopped carrot in the oil until the turkey reaches 165°F, about 8 minutes.",
-     "Add the broth and the drained, rinsed beans and simmer for 12 minutes.",
-     "Stir in the kale for the last 3 minutes."
-    ]
+    "recipe": {
+     "serves": 2,
+     "minutes": 30,
+     "items": [
+      "8 ounces 93% lean ground turkey",
+      "1 can (15 ounces) white beans",
+      "2 cups low-sodium vegetable broth",
+      "1 carrot",
+      "2 cups chopped kale",
+      "1 teaspoon olive oil"
+     ],
+     "steps": [
+      "Brown the turkey and chopped carrot in the oil until the turkey reaches 165°F, about 8 minutes.",
+      "Add the broth and the drained, rinsed beans and simmer for 12 minutes.",
+      "Stir in the kale for the last 3 minutes."
+     ]
+    }
    },
    {
     "name": "Roast beef and provolone wrap",
@@ -564,19 +600,21 @@
     ],
     "calories": 400,
     "protein": 34,
-    "serves": 1,
-    "minutes": 5,
-    "amounts": [
-     "4 ounces sliced roast beef",
-     "1 slice provolone cheese",
-     "1 whole-wheat tortilla",
-     "1 cup lettuce"
-    ],
-    "steps": [
-     "Layer the beef, cheese and lettuce on the tortilla.",
-     "Roll it tightly and cut it in half.",
-     "Pack it with an ice pack."
-    ]
+    "recipe": {
+     "serves": 1,
+     "minutes": 5,
+     "items": [
+      "4 ounces sliced roast beef",
+      "1 slice provolone cheese",
+      "1 whole-wheat tortilla",
+      "1 cup lettuce"
+     ],
+     "steps": [
+      "Layer the beef, cheese and lettuce on the tortilla.",
+      "Roll it tightly and cut it in half.",
+      "Pack it with an ice pack."
+     ]
+    }
    },
    {
     "name": "Lentil, beet and goat cheese salad",
@@ -593,19 +631,21 @@
     ],
     "calories": 400,
     "protein": 26,
-    "serves": 1,
-    "minutes": 10,
-    "amounts": [
-     "1 cup cooked lentils",
-     "1/2 cup cooked beets",
-     "1 ounce goat cheese",
-     "2 cups spinach",
-     "1 teaspoon olive oil"
-    ],
-    "steps": [
-     "Toss the lentils and spinach with the oil.",
-     "Top with the diced beets and crumbled goat cheese."
-    ]
+    "recipe": {
+     "serves": 1,
+     "minutes": 10,
+     "items": [
+      "1 cup cooked lentils",
+      "1/2 cup cooked beets",
+      "1 ounce goat cheese",
+      "2 cups spinach",
+      "1 teaspoon olive oil"
+     ],
+     "steps": [
+      "Toss the lentils and spinach with the oil.",
+      "Top with the diced beets and crumbled goat cheese."
+     ]
+    }
    },
    {
     "name": "Edamame and brown rice bowl",
@@ -623,20 +663,22 @@
     ],
     "calories": 400,
     "protein": 29,
-    "serves": 1,
-    "minutes": 15,
-    "amounts": [
-     "1 cup shelled edamame",
-     "1/2 cup cooked brown rice",
-     "1 egg",
-     "1/2 cup shredded carrot",
-     "2 teaspoons reduced-sodium soy sauce"
-    ],
-    "steps": [
-     "Boil the egg for 11 minutes, then cool and peel it.",
-     "Cook the edamame as the package says.",
-     "Serve both over the hot rice with the carrot and soy sauce."
-    ]
+    "recipe": {
+     "serves": 1,
+     "minutes": 15,
+     "items": [
+      "1 cup shelled edamame",
+      "1/2 cup cooked brown rice",
+      "1 egg",
+      "1/2 cup shredded carrot",
+      "2 teaspoons reduced-sodium soy sauce"
+     ],
+     "steps": [
+      "Boil the egg for 11 minutes, then cool and peel it.",
+      "Cook the edamame as the package says.",
+      "Serve both over the hot rice with the carrot and soy sauce."
+     ]
+    }
    },
    {
     "name": "Salmon salad pita",
@@ -654,19 +696,21 @@
     ],
     "calories": 350,
     "protein": 34,
-    "serves": 1,
-    "minutes": 8,
-    "amounts": [
-     "1 can (5 ounces) pink salmon",
-     "2 tablespoons plain nonfat Greek yogurt",
-     "1/4 cucumber",
-     "1/2 cup halved cherry tomatoes",
-     "1 whole-wheat pita"
-    ],
-    "steps": [
-     "Mix the drained salmon with the yogurt and chopped cucumber.",
-     "Fill the pita with the salmon and tomatoes."
-    ]
+    "recipe": {
+     "serves": 1,
+     "minutes": 8,
+     "items": [
+      "1 can (5 ounces) pink salmon",
+      "2 tablespoons plain nonfat Greek yogurt",
+      "1/4 cucumber",
+      "1/2 cup halved cherry tomatoes",
+      "1 whole-wheat pita"
+     ],
+     "steps": [
+      "Mix the drained salmon with the yogurt and chopped cucumber.",
+      "Fill the pita with the salmon and tomatoes."
+     ]
+    }
    },
    {
     "name": "Caprese chicken plate",
@@ -683,19 +727,21 @@
     ],
     "calories": 330,
     "protein": 35,
-    "serves": 1,
-    "minutes": 8,
-    "amounts": [
-     "3 ounces cooked chicken breast",
-     "1 1/2 ounces fresh mozzarella",
-     "1 cup halved cherry tomatoes",
-     "1 teaspoon olive oil",
-     "a few leaves of basil"
-    ],
-    "steps": [
-     "Arrange the sliced chicken, mozzarella and tomatoes on a plate.",
-     "Drizzle with the oil and add the basil."
-    ]
+    "recipe": {
+     "serves": 1,
+     "minutes": 8,
+     "items": [
+      "3 ounces cooked chicken breast",
+      "1 1/2 ounces fresh mozzarella",
+      "1 cup halved cherry tomatoes",
+      "1 teaspoon olive oil",
+      "a few leaves of basil"
+     ],
+     "steps": [
+      "Arrange the sliced chicken, mozzarella and tomatoes on a plate.",
+      "Drizzle with the oil and add the basil."
+     ]
+    }
    },
    {
     "name": "Broccoli and cottage cheese baked potato",
@@ -711,18 +757,20 @@
     ],
     "calories": 350,
     "protein": 26,
-    "serves": 1,
-    "minutes": 12,
-    "amounts": [
-     "1 medium potato",
-     "3/4 cup low-fat cottage cheese",
-     "1 cup cooked broccoli",
-     "1 tablespoon chives"
-    ],
-    "steps": [
-     "Prick the potato and microwave it for 6 to 8 minutes, turning once, until soft.",
-     "Split it and fill with the hot broccoli, cottage cheese and chives."
-    ]
+    "recipe": {
+     "serves": 1,
+     "minutes": 12,
+     "items": [
+      "1 medium potato",
+      "3/4 cup low-fat cottage cheese",
+      "1 cup cooked broccoli",
+      "1 tablespoon chives"
+     ],
+     "steps": [
+      "Prick the potato and microwave it for 6 to 8 minutes, turning once, until soft.",
+      "Split it and fill with the hot broccoli, cottage cheese and chives."
+     ]
+    }
    }
   ],
   "Dinner": [
@@ -743,22 +791,24 @@
     ],
     "calories": 440,
     "protein": 39,
-    "serves": 2,
-    "minutes": 20,
-    "amounts": [
-     "10 ounces raw peeled shrimp",
-     "4 ounces dry whole-wheat pasta",
-     "2 zucchini",
-     "4 teaspoons olive oil",
-     "3 cloves garlic",
-     "1 tablespoon lemon juice"
-    ],
-    "steps": [
-     "Cook the pasta.",
-     "Cook the sliced zucchini in the oil over medium heat for 5 minutes.",
-     "Add the chopped garlic and shrimp and cook for 3 to 4 minutes, until the shrimp are pink and firm.",
-     "Toss with the drained pasta and lemon juice."
-    ]
+    "recipe": {
+     "serves": 2,
+     "minutes": 20,
+     "items": [
+      "10 ounces raw peeled shrimp",
+      "4 ounces dry whole-wheat pasta",
+      "2 zucchini",
+      "4 teaspoons olive oil",
+      "3 cloves garlic",
+      "1 tablespoon lemon juice"
+     ],
+     "steps": [
+      "Cook the pasta.",
+      "Cook the sliced zucchini in the oil over medium heat for 5 minutes.",
+      "Add the chopped garlic and shrimp and cook for 3 to 4 minutes, until the shrimp are pink and firm.",
+      "Toss with the drained pasta and lemon juice."
+     ]
+    }
    },
    {
     "name": "Baked cod with potatoes and asparagus",
@@ -775,21 +825,23 @@
     ],
     "calories": 380,
     "protein": 37,
-    "serves": 2,
-    "minutes": 40,
-    "amounts": [
-     "12 ounces cod",
-     "12 ounces baby potatoes",
-     "2 cups asparagus",
-     "4 teaspoons olive oil",
-     "1 lemon"
-    ],
-    "steps": [
-     "Heat the oven to 425°F.",
-     "Halve the potatoes, toss with half the oil and roast for 20 minutes.",
-     "Add the asparagus and cod, brush with the remaining oil and top with lemon slices.",
-     "Roast for 12 to 15 minutes, until the cod reaches 145°F."
-    ]
+    "recipe": {
+     "serves": 2,
+     "minutes": 40,
+     "items": [
+      "12 ounces cod",
+      "12 ounces baby potatoes",
+      "2 cups asparagus",
+      "4 teaspoons olive oil",
+      "1 lemon"
+     ],
+     "steps": [
+      "Heat the oven to 425°F.",
+      "Halve the potatoes, toss with half the oil and roast for 20 minutes.",
+      "Add the asparagus and cod, brush with the remaining oil and top with lemon slices.",
+      "Roast for 12 to 15 minutes, until the cod reaches 145°F."
+     ]
+    }
    },
    {
     "name": "Beef and broccoli stir-fry",
@@ -809,23 +861,25 @@
     ],
     "calories": 410,
     "protein": 32,
-    "serves": 2,
-    "minutes": 20,
-    "amounts": [
-     "8 ounces flank steak",
-     "3 cups broccoli florets",
-     "2 tablespoons reduced-sodium soy sauce",
-     "1 tablespoon canola oil",
-     "1 teaspoon cornstarch",
-     "2 cloves garlic",
-     "1 cup cooked brown rice"
-    ],
-    "steps": [
-     "Slice the steak thinly across the grain and coat it with the cornstarch.",
-     "Sear it in the oil over high heat until it reaches 145°F, 3 to 4 minutes, then set aside.",
-     "Cook the broccoli and garlic with 1/4 cup water for 4 minutes.",
-     "Return the beef, add the soy sauce and serve over the hot rice."
-    ]
+    "recipe": {
+     "serves": 2,
+     "minutes": 20,
+     "items": [
+      "8 ounces flank steak",
+      "3 cups broccoli florets",
+      "2 tablespoons reduced-sodium soy sauce",
+      "1 tablespoon canola oil",
+      "1 teaspoon cornstarch",
+      "2 cloves garlic",
+      "1 cup cooked brown rice"
+     ],
+     "steps": [
+      "Slice the steak thinly across the grain and coat it with the cornstarch.",
+      "Sear it in the oil over high heat until it reaches 145°F, 3 to 4 minutes, then set aside.",
+      "Cook the broccoli and garlic with 1/4 cup water for 4 minutes.",
+      "Return the beef, add the soy sauce and serve over the hot rice."
+     ]
+    }
    },
    {
     "name": "Turkey meatballs with spaghetti squash",
@@ -844,23 +898,25 @@
     ],
     "calories": 450,
     "protein": 38,
-    "serves": 2,
-    "minutes": 50,
-    "amounts": [
-     "10 ounces 93% lean ground turkey",
-     "1 egg",
-     "1/4 cup rolled oats",
-     "1 cup marinara sauce",
-     "2 cups cooked spaghetti squash",
-     "1/4 cup grated Parmesan"
-    ],
-    "steps": [
-     "Heat the oven to 400°F.",
-     "Halve and seed a small squash and roast it cut side down for 40 minutes.",
-     "Mix the turkey, egg, oats and half the Parmesan and shape 10 meatballs.",
-     "Bake them for 18 to 20 minutes, until they reach 165°F.",
-     "Serve over the squash strands with the hot marinara and remaining Parmesan."
-    ]
+    "recipe": {
+     "serves": 2,
+     "minutes": 50,
+     "items": [
+      "10 ounces 93% lean ground turkey",
+      "1 egg",
+      "1/4 cup rolled oats",
+      "1 cup marinara sauce",
+      "2 cups cooked spaghetti squash",
+      "1/4 cup grated Parmesan"
+     ],
+     "steps": [
+      "Heat the oven to 400°F.",
+      "Halve and seed a small squash and roast it cut side down for 40 minutes.",
+      "Mix the turkey, egg, oats and half the Parmesan and shape 10 meatballs.",
+      "Bake them for 18 to 20 minutes, until they reach 165°F.",
+      "Serve over the squash strands with the hot marinara and remaining Parmesan."
+     ]
+    }
    },
    {
     "name": "Pork tenderloin with apples and Brussels sprouts",
@@ -879,23 +935,25 @@
     ],
     "calories": 430,
     "protein": 35,
-    "serves": 2,
-    "minutes": 35,
-    "amounts": [
-     "10 ounces pork tenderloin",
-     "1 apple",
-     "2 cups Brussels sprouts",
-     "1 tablespoon olive oil",
-     "2 teaspoons Dijon mustard",
-     "1 cup cooked brown rice"
-    ],
-    "steps": [
-     "Heat the oven to 425°F.",
-     "Toss the halved sprouts and sliced apple with the oil on a baking sheet.",
-     "Spread the mustard on the pork and place it in the middle.",
-     "Roast for 20 to 25 minutes, until the pork reaches 145°F, then rest it for 3 minutes.",
-     "Serve with the hot rice."
-    ]
+    "recipe": {
+     "serves": 2,
+     "minutes": 35,
+     "items": [
+      "10 ounces pork tenderloin",
+      "1 apple",
+      "2 cups Brussels sprouts",
+      "1 tablespoon olive oil",
+      "2 teaspoons Dijon mustard",
+      "1 cup cooked brown rice"
+     ],
+     "steps": [
+      "Heat the oven to 425°F.",
+      "Toss the halved sprouts and sliced apple with the oil on a baking sheet.",
+      "Spread the mustard on the pork and place it in the middle.",
+      "Roast for 20 to 25 minutes, until the pork reaches 145°F, then rest it for 3 minutes.",
+      "Serve with the hot rice."
+     ]
+    }
    },
    {
     "name": "Chicken fajita bowl",
@@ -915,23 +973,25 @@
     ],
     "calories": 430,
     "protein": 37,
-    "serves": 2,
-    "minutes": 25,
-    "amounts": [
-     "10 ounces boneless chicken breast",
-     "2 bell peppers",
-     "1 onion",
-     "1 tablespoon olive oil",
-     "1 teaspoon chili powder",
-     "1 cup cooked brown rice",
-     "1/4 avocado"
-    ],
-    "steps": [
-     "Slice the chicken, peppers and onion.",
-     "Cook the chicken with the chili powder in half the oil over medium-high heat until it reaches 165°F, 6 to 8 minutes, then set aside.",
-     "Cook the vegetables in the remaining oil for 6 minutes.",
-     "Serve everything over the hot rice with the avocado."
-    ]
+    "recipe": {
+     "serves": 2,
+     "minutes": 25,
+     "items": [
+      "10 ounces boneless chicken breast",
+      "2 bell peppers",
+      "1 onion",
+      "1 tablespoon olive oil",
+      "1 teaspoon chili powder",
+      "1 cup cooked brown rice",
+      "1/4 avocado"
+     ],
+     "steps": [
+      "Slice the chicken, peppers and onion.",
+      "Cook the chicken with the chili powder in half the oil over medium-high heat until it reaches 165°F, 6 to 8 minutes, then set aside.",
+      "Cook the vegetables in the remaining oil for 6 minutes.",
+      "Serve everything over the hot rice with the avocado."
+     ]
+    }
    },
    {
     "name": "Turkey and quinoa stuffed peppers",
@@ -949,21 +1009,23 @@
     ],
     "calories": 440,
     "protein": 35,
-    "serves": 2,
-    "minutes": 45,
-    "amounts": [
-     "2 large bell peppers",
-     "8 ounces 93% lean ground turkey",
-     "1 cup cooked quinoa",
-     "1 cup canned diced tomatoes",
-     "1/2 cup shredded part-skim mozzarella"
-    ],
-    "steps": [
-     "Heat the oven to 375°F.",
-     "Brown the turkey until it reaches 165°F, about 8 minutes, then stir in the quinoa and tomatoes.",
-     "Halve and seed the peppers, fill them and cover with foil.",
-     "Bake for 25 minutes, then top with the mozzarella and bake for 5 minutes uncovered."
-    ]
+    "recipe": {
+     "serves": 2,
+     "minutes": 45,
+     "items": [
+      "2 large bell peppers",
+      "8 ounces 93% lean ground turkey",
+      "1 cup cooked quinoa",
+      "1 cup canned diced tomatoes",
+      "1/2 cup shredded part-skim mozzarella"
+     ],
+     "steps": [
+      "Heat the oven to 375°F.",
+      "Brown the turkey until it reaches 165°F, about 8 minutes, then stir in the quinoa and tomatoes.",
+      "Halve and seed the peppers, fill them and cover with foil.",
+      "Bake for 25 minutes, then top with the mozzarella and bake for 5 minutes uncovered."
+     ]
+    }
    },
    {
     "name": "Tofu, chickpea and cauliflower curry",
@@ -980,19 +1042,21 @@
     ],
     "calories": 430,
     "protein": 30,
-    "serves": 2,
-    "minutes": 30,
-    "amounts": [
-     "14 ounces firm tofu",
-     "1 cup light coconut milk",
-     "2 cups cauliflower florets",
-     "1 cup canned chickpeas",
-     "1 tablespoon curry powder"
-    ],
-    "steps": [
-     "Simmer the coconut milk, curry powder and cauliflower, covered, for 10 minutes.",
-     "Add the cubed tofu and the drained, rinsed chickpeas and simmer for 10 minutes, until the cauliflower is tender."
-    ]
+    "recipe": {
+     "serves": 2,
+     "minutes": 30,
+     "items": [
+      "14 ounces firm tofu",
+      "1 cup light coconut milk",
+      "2 cups cauliflower florets",
+      "1 cup canned chickpeas",
+      "1 tablespoon curry powder"
+     ],
+     "steps": [
+      "Simmer the coconut milk, curry powder and cauliflower, covered, for 10 minutes.",
+      "Add the cubed tofu and the drained, rinsed chickpeas and simmer for 10 minutes, until the cauliflower is tender."
+     ]
+    }
    },
    {
     "name": "Chicken, white bean and spinach skillet",
@@ -1009,20 +1073,22 @@
     ],
     "calories": 380,
     "protein": 39,
-    "serves": 2,
-    "minutes": 25,
-    "amounts": [
-     "10 ounces boneless skinless chicken thighs",
-     "1 can (15 ounces) white beans",
-     "4 cups spinach",
-     "1 cup halved cherry tomatoes",
-     "2 teaspoons olive oil"
-    ],
-    "steps": [
-     "Cook the chicken in the oil over medium heat for 6 to 7 minutes a side, until it reaches 165°F.",
-     "Add the tomatoes and the drained, rinsed beans and cook for 5 minutes.",
-     "Stir in the spinach until it wilts."
-    ]
+    "recipe": {
+     "serves": 2,
+     "minutes": 25,
+     "items": [
+      "10 ounces boneless skinless chicken thighs",
+      "1 can (15 ounces) white beans",
+      "4 cups spinach",
+      "1 cup halved cherry tomatoes",
+      "2 teaspoons olive oil"
+     ],
+     "steps": [
+      "Cook the chicken in the oil over medium heat for 6 to 7 minutes a side, until it reaches 165°F.",
+      "Add the tomatoes and the drained, rinsed beans and cook for 5 minutes.",
+      "Stir in the spinach until it wilts."
+     ]
+    }
    },
    {
     "name": "Tilapia tacos with cabbage slaw",
@@ -1042,23 +1108,25 @@
     ],
     "calories": 340,
     "protein": 35,
-    "serves": 2,
-    "minutes": 20,
-    "amounts": [
-     "10 ounces tilapia",
-     "4 corn tortillas",
-     "2 cups shredded cabbage",
-     "1/4 cup plain nonfat Greek yogurt",
-     "2 tablespoons lime juice",
-     "1 tablespoon olive oil",
-     "1/2 teaspoon cumin"
-    ],
-    "steps": [
-     "Heat the oven to 400°F.",
-     "Brush the fish with the oil and cumin and bake for 10 to 12 minutes, until it reaches 145°F.",
-     "Mix the cabbage with the yogurt and lime juice.",
-     "Fill the warmed tortillas with the flaked fish and slaw."
-    ]
+    "recipe": {
+     "serves": 2,
+     "minutes": 20,
+     "items": [
+      "10 ounces tilapia",
+      "4 corn tortillas",
+      "2 cups shredded cabbage",
+      "1/4 cup plain nonfat Greek yogurt",
+      "2 tablespoons lime juice",
+      "1 tablespoon olive oil",
+      "1/2 teaspoon cumin"
+     ],
+     "steps": [
+      "Heat the oven to 400°F.",
+      "Brush the fish with the oil and cumin and bake for 10 to 12 minutes, until it reaches 145°F.",
+      "Mix the cabbage with the yogurt and lime juice.",
+      "Fill the warmed tortillas with the flaked fish and slaw."
+     ]
+    }
    },
    {
     "name": "Lean beef and bean chili",
@@ -1076,21 +1144,23 @@
     ],
     "calories": 410,
     "protein": 37,
-    "serves": 2,
-    "minutes": 40,
-    "amounts": [
-     "8 ounces 93% lean ground beef",
-     "1 can (15 ounces) kidney beans",
-     "1 can (14 ounces) diced tomatoes",
-     "1 bell pepper",
-     "1 onion",
-     "1 tablespoon chili powder"
-    ],
-    "steps": [
-     "Brown the beef with the chopped onion and pepper until the beef reaches 160°F, about 8 minutes.",
-     "Add the chili powder, tomatoes and the drained, rinsed beans.",
-     "Simmer for 25 minutes."
-    ]
+    "recipe": {
+     "serves": 2,
+     "minutes": 40,
+     "items": [
+      "8 ounces 93% lean ground beef",
+      "1 can (15 ounces) kidney beans",
+      "1 can (14 ounces) diced tomatoes",
+      "1 bell pepper",
+      "1 onion",
+      "1 tablespoon chili powder"
+     ],
+     "steps": [
+      "Brown the beef with the chopped onion and pepper until the beef reaches 160°F, about 8 minutes.",
+      "Add the chili powder, tomatoes and the drained, rinsed beans.",
+      "Simmer for 25 minutes."
+     ]
+    }
    },
    {
     "name": "Greek chicken with cucumber salad and couscous",
@@ -1111,24 +1181,26 @@
     ],
     "calories": 410,
     "protein": 39,
-    "serves": 2,
-    "minutes": 25,
-    "amounts": [
-     "10 ounces boneless chicken breast",
-     "1 cucumber",
-     "1 cup halved cherry tomatoes",
-     "1/4 cup crumbled feta",
-     "1 tablespoon olive oil",
-     "1 teaspoon dried oregano",
-     "1 tablespoon lemon juice",
-     "1 cup cooked whole-wheat couscous"
-    ],
-    "steps": [
-     "Rub the chicken with half the oil and the oregano.",
-     "Cook it over medium heat for 6 to 7 minutes a side, until it reaches 165°F.",
-     "Mix the chopped cucumber, tomatoes, feta, lemon juice and remaining oil.",
-     "Serve with the hot couscous."
-    ]
+    "recipe": {
+     "serves": 2,
+     "minutes": 25,
+     "items": [
+      "10 ounces boneless chicken breast",
+      "1 cucumber",
+      "1 cup halved cherry tomatoes",
+      "1/4 cup crumbled feta",
+      "1 tablespoon olive oil",
+      "1 teaspoon dried oregano",
+      "1 tablespoon lemon juice",
+      "1 cup cooked whole-wheat couscous"
+     ],
+     "steps": [
+      "Rub the chicken with half the oil and the oregano.",
+      "Cook it over medium heat for 6 to 7 minutes a side, until it reaches 165°F.",
+      "Mix the chopped cucumber, tomatoes, feta, lemon juice and remaining oil.",
+      "Serve with the hot couscous."
+     ]
+    }
    }
   ],
   "Snack": [
@@ -1144,14 +1216,16 @@
     ],
     "calories": 200,
     "protein": 13,
-    "serves": 1,
-    "amounts": [
-     "2 eggs",
-     "1/2 cup grapes"
-    ],
-    "steps": [
-     "Boil the eggs for 11 minutes."
-    ]
+    "recipe": {
+     "serves": 1,
+     "items": [
+      "2 eggs",
+      "1/2 cup grapes"
+     ],
+     "steps": [
+      "Boil the eggs for 11 minutes."
+     ]
+    }
    },
    {
     "name": "Apple and cheddar",
@@ -1165,12 +1239,16 @@
     ],
     "calories": 190,
     "protein": 7,
-    "serves": 1,
-    "amounts": [
-     "1 small apple",
-     "1 ounce cheddar cheese"
-    ],
-    "steps": []
+    "recipe": {
+     "serves": 1,
+     "items": [
+      "1 small apple",
+      "1 ounce cheddar cheese"
+     ],
+     "steps": [
+      "Serve together. No cooking needed."
+     ]
+    }
    },
    {
     "name": "Edamame with lemon",
@@ -1183,14 +1261,16 @@
     ],
     "calories": 190,
     "protein": 19,
-    "serves": 1,
-    "amounts": [
-     "1 cup shelled edamame",
-     "1 teaspoon lemon juice"
-    ],
-    "steps": [
-     "Cook as the package says."
-    ]
+    "recipe": {
+     "serves": 1,
+     "items": [
+      "1 cup shelled edamame",
+      "1 teaspoon lemon juice"
+     ],
+     "steps": [
+      "Cook as the package says."
+     ]
+    }
    },
    {
     "name": "String cheese and a pear",
@@ -1204,12 +1284,16 @@
     ],
     "calories": 180,
     "protein": 8,
-    "serves": 1,
-    "amounts": [
-     "1 stick part-skim mozzarella string cheese",
-     "1 pear"
-    ],
-    "steps": []
+    "recipe": {
+     "serves": 1,
+     "items": [
+      "1 stick part-skim mozzarella string cheese",
+      "1 pear"
+     ],
+     "steps": [
+      "Serve together. No cooking needed."
+     ]
+    }
    },
    {
     "name": "Carrots with yogurt dill dip",
@@ -1224,15 +1308,17 @@
     ],
     "calories": 120,
     "protein": 13,
-    "serves": 1,
-    "amounts": [
-     "1 cup carrot sticks",
-     "1/2 cup plain nonfat Greek yogurt",
-     "1 teaspoon dill"
-    ],
-    "steps": [
-     "Stir the dill into the yogurt."
-    ]
+    "recipe": {
+     "serves": 1,
+     "items": [
+      "1 cup carrot sticks",
+      "1/2 cup plain nonfat Greek yogurt",
+      "1 teaspoon dill"
+     ],
+     "steps": [
+      "Stir the dill into the yogurt."
+     ]
+    }
    },
    {
     "name": "Banana with peanut butter",
@@ -1245,12 +1331,16 @@
     ],
     "calories": 200,
     "protein": 5,
-    "serves": 1,
-    "amounts": [
-     "1 banana",
-     "1 tablespoon peanut butter"
-    ],
-    "steps": []
+    "recipe": {
+     "serves": 1,
+     "items": [
+      "1 banana",
+      "1 tablespoon peanut butter"
+     ],
+     "steps": [
+      "Serve together. No cooking needed."
+     ]
+    }
    },
    {
     "name": "Pistachios and a mandarin",
@@ -1264,12 +1354,16 @@
     ],
     "calories": 210,
     "protein": 7,
-    "serves": 1,
-    "amounts": [
-     "1 ounce shelled pistachios",
-     "1 mandarin orange"
-    ],
-    "steps": []
+    "recipe": {
+     "serves": 1,
+     "items": [
+      "1 ounce shelled pistachios",
+      "1 mandarin orange"
+     ],
+     "steps": [
+      "Serve together. No cooking needed."
+     ]
+    }
    },
    {
     "name": "Turkey, avocado and cucumber roll-ups",
@@ -1284,15 +1378,17 @@
     ],
     "calories": 160,
     "protein": 12,
-    "serves": 1,
-    "amounts": [
-     "2 ounces sliced turkey",
-     "1/4 avocado",
-     "1/2 cucumber"
-    ],
-    "steps": [
-     "Roll the turkey around the avocado and cucumber."
-    ]
+    "recipe": {
+     "serves": 1,
+     "items": [
+      "2 ounces sliced turkey",
+      "1/4 avocado",
+      "1/2 cucumber"
+     ],
+     "steps": [
+      "Roll the turkey around the avocado and cucumber."
+     ]
+    }
    },
    {
     "name": "Strawberry kefir smoothie",
@@ -1306,14 +1402,16 @@
     ],
     "calories": 160,
     "protein": 11,
-    "serves": 1,
-    "amounts": [
-     "1 cup plain low-fat kefir",
-     "1 cup strawberries"
-    ],
-    "steps": [
-     "Blend until smooth."
-    ]
+    "recipe": {
+     "serves": 1,
+     "items": [
+      "1 cup plain low-fat kefir",
+      "1 cup strawberries"
+     ],
+     "steps": [
+      "Blend until smooth."
+     ]
+    }
    },
    {
     "name": "Paprika roasted chickpeas",
@@ -1328,15 +1426,17 @@
     ],
     "calories": 180,
     "protein": 7,
-    "serves": 1,
-    "amounts": [
-     "1/2 cup canned chickpeas",
-     "1 teaspoon olive oil",
-     "1/4 teaspoon paprika"
-    ],
-    "steps": [
-     "Drain, rinse and dry the chickpeas, toss with the oil and paprika, and roast at 400°F for 25 to 30 minutes."
-    ]
+    "recipe": {
+     "serves": 1,
+     "items": [
+      "1/2 cup canned chickpeas",
+      "1 teaspoon olive oil",
+      "1/4 teaspoon paprika"
+     ],
+     "steps": [
+      "Drain, rinse and dry the chickpeas, toss with the oil and paprika, and roast at 400°F for 25 to 30 minutes."
+     ]
+    }
    },
    {
     "name": "Tomatoes and fresh mozzarella",
@@ -1350,12 +1450,16 @@
     ],
     "calories": 110,
     "protein": 7,
-    "serves": 1,
-    "amounts": [
-     "1 cup cherry tomatoes",
-     "1 ounce fresh mozzarella"
-    ],
-    "steps": []
+    "recipe": {
+     "serves": 1,
+     "items": [
+      "1 cup cherry tomatoes",
+      "1 ounce fresh mozzarella"
+     ],
+     "steps": [
+      "Serve together. No cooking needed."
+     ]
+    }
    },
    {
     "name": "Cottage cheese and pineapple",
@@ -1369,12 +1473,16 @@
     ],
     "calories": 130,
     "protein": 12,
-    "serves": 1,
-    "amounts": [
-     "1/2 cup low-fat cottage cheese",
-     "1/2 cup pineapple"
-    ],
-    "steps": []
+    "recipe": {
+     "serves": 1,
+     "items": [
+      "1/2 cup low-fat cottage cheese",
+      "1/2 cup pineapple"
+     ],
+     "steps": [
+      "Serve together. No cooking needed."
+     ]
+    }
    }
   ]
  }
