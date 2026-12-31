@@ -6,12 +6,15 @@ A private daily wellness tracker for iPhone. It logs sleep, medicines, blood pre
 - **Learns.** It fills in usual bedtimes, workouts and meals, points out patterns, and suggests goals that fit what is really logged.
 - **Supports goals.** An optional weekly weight goal, a strength log that says when to add weight, and one-tap logging of regular workouts.
 - **Checks in.** A weekly check-in adjusts the exercise goal, and calendar reminders can be added in Settings.
+- **Works with the daily plan.** One tap opens the plan, and its food list can be pasted in as check marks that log a meal.
 - **Oura.** Sleep and steps come in through Apple Health with an iPhone Shortcut. The steps to build it are in Settings.
 - **For the doctor.** One page of averages and readings to print or save as a PDF.
 
 This repository is public. Never commit anyone's name, birth date, health details or backup files.
 
-## Put it online
+The app is at https://workout-tracky-boi-v1ii.vercel.app. Vercel updates it from `main`.
+
+## Put it on GitHub Pages too
 
 1. In this repository, open **Settings > Pages**.
 2. Choose **Deploy from a branch**, then `main` and `/ (root)`, and save.
@@ -19,7 +22,7 @@ This repository is public. Never commit anyone's name, birth date, health detail
 
 ## Put it on an iPhone
 
-Open that address in Safari, tap **Share**, then **Add to Home Screen**. Always open it from the Home Screen: that copy keeps its own entries.
+Open the Vercel address in Safari, tap **Share**, then **Add to Home Screen**. Always open it from the Home Screen: that copy keeps its own entries.
 
 ## Work on it
 
@@ -33,9 +36,11 @@ npm test
 | File | What it holds |
 | --- | --- |
 | `js/model.js` | Dates, cleaning, summaries and learning. No page code, covered by tests |
+| `js/config.js` | The link to the daily plan |
 | `js/store.js` | Saving to the device |
 | `js/app.js` | Pages and entry forms |
 | `js/oura.js` | Reading Oura sleep and steps copied by an iPhone Shortcut |
+| `js/menu.js` | Reading the food list copied from the daily plan |
 | `js/charts.js` | Trend charts |
 | `sw.js` | Offline use. Add new files to its list |
 
