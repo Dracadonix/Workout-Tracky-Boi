@@ -7,7 +7,7 @@ import {
 } from './model.js';
 import { parseOura, applyOura } from './oura.js';
 import { parseMenu } from './menu.js';
-import { PLAN_LINK, MENU_URL, MORE_URL } from './config.js';
+import { PLAN_LINK, RECIPES_LINK, MENU_URL, MORE_URL } from './config.js';
 import * as store from './store.js';
 import { drawChart, shortDate } from './charts.js';
 
@@ -163,7 +163,7 @@ function mealPicks(d) {
     const risky = dishRisks(s.avoid, x);
     return `<label class="check"><input type="checkbox" data-pick="${type}" data-index="${i}" data-fid="pick-${type}-${i}" ${d.meals?.some((m) => m.type === type && m.what === x.name) ? 'checked' : ''}><span>${esc(x.name)}<small>${x.usual ? 'You had this before' : facts(x)}</small>${x.ingredients ? `<small>Made with ${esc(x.ingredients.join(', '))}</small>` : ''}${risky.length ? `<small class="error">May contain ${esc(risky.join(' and '))}</small>` : ''}</span></label>`;
   }).join('')}${selected === today && shuffleOptions(s, selected, type).length ? `<button type="button" class="btn" data-shuffle="${type}" data-fid="shuffle-${type}" aria-label="Shuffle ${type.toLowerCase()} choices">${icon('shuffle')}Shuffle</button>` : ''}
-    ${selected === today && s.shuffle?.date === today && s.shuffle.shown[type] ? `<p class="muted">For the steps, see “More recipes” in <a href="${esc(s.planLink || PLAN_LINK)}" target="_blank" rel="noopener">your plan</a>.</p>` : ''}</div></details>`).join('')}
+    ${selected === today && s.shuffle?.date === today && s.shuffle.shown[type] ? `<p class="muted">For the steps, open <a href="${esc(s.planLink || RECIPES_LINK)}" target="_blank" rel="noopener">your plan</a> at the “More recipes” tab.</p>` : ''}</div></details>`).join('')}
     ${selected === today ? `<div><button type="button" class="btn" data-act="menuPaste" data-fid="menu">Paste today’s menu</button></div>` : ''}</div>`;
 }
 
