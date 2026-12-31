@@ -1,0 +1,779 @@
+{
+ "v": 1,
+ "meals": {
+  "Breakfast": [
+   {
+    "name": "Blueberry almond smoothie",
+    "tags": [
+     "Protein",
+     "Fruit or vegetables",
+     "Whole grains"
+    ],
+    "ingredients": [
+     "plain nonfat Greek yogurt",
+     "2% milk",
+     "frozen blueberries",
+     "almond butter",
+     "rolled oats"
+    ],
+    "calories": 410,
+    "protein": 28
+   },
+   {
+    "name": "Peach and pecan cottage cheese bowl",
+    "tags": [
+     "Protein",
+     "Fruit or vegetables"
+    ],
+    "ingredients": [
+     "low-fat cottage cheese",
+     "peach",
+     "chopped pecans",
+     "cinnamon"
+    ],
+    "calories": 340,
+    "protein": 27
+   },
+   {
+    "name": "Pepper and mushroom omelet",
+    "tags": [
+     "Protein",
+     "Fruit or vegetables",
+     "Whole grains"
+    ],
+    "ingredients": [
+     "eggs",
+     "pasteurized liquid egg whites",
+     "chopped bell pepper",
+     "sliced mushrooms",
+     "olive oil",
+     "whole-grain bread"
+    ],
+    "calories": 370,
+    "protein": 31
+   },
+   {
+    "name": "Strawberry and oat parfait",
+    "tags": [
+     "Protein",
+     "Fruit or vegetables",
+     "Whole grains"
+    ],
+    "ingredients": [
+     "plain nonfat Greek yogurt",
+     "sliced strawberries",
+     "rolled oats",
+     "pumpkin seeds",
+     "honey"
+    ],
+    "calories": 330,
+    "protein": 29
+   },
+   {
+    "name": "Black bean and egg breakfast tacos",
+    "tags": [
+     "Protein",
+     "Fruit or vegetables",
+     "Whole grains"
+    ],
+    "ingredients": [
+     "corn tortillas",
+     "eggs",
+     "canned black beans",
+     "shredded cheddar",
+     "salsa"
+    ],
+    "calories": 420,
+    "protein": 26
+   },
+   {
+    "name": "Banana oat pancakes with yogurt",
+    "tags": [
+     "Protein",
+     "Fruit or vegetables",
+     "Whole grains"
+    ],
+    "ingredients": [
+     "banana",
+     "eggs",
+     "rolled oats",
+     "plain nonfat Greek yogurt",
+     "canola oil"
+    ],
+    "calories": 460,
+    "protein": 29
+   },
+   {
+    "name": "Smoked salmon toast with an orange",
+    "tags": [
+     "Protein",
+     "Fruit or vegetables",
+     "Whole grains"
+    ],
+    "ingredients": [
+     "smoked salmon",
+     "low-fat cottage cheese",
+     "whole-grain bread",
+     "cucumber",
+     "orange"
+    ],
+    "calories": 310,
+    "protein": 27
+   },
+   {
+    "name": "Turkey and Swiss breakfast sandwich",
+    "tags": [
+     "Protein",
+     "Whole grains"
+    ],
+    "ingredients": [
+     "whole-wheat English muffin",
+     "egg",
+     "sliced turkey",
+     "Swiss cheese"
+    ],
+    "calories": 350,
+    "protein": 28
+   },
+   {
+    "name": "Creamy pear oatmeal",
+    "tags": [
+     "Protein",
+     "Fruit or vegetables",
+     "Whole grains"
+    ],
+    "ingredients": [
+     "rolled oats",
+     "2% milk",
+     "pasteurized liquid egg whites",
+     "pear",
+     "cinnamon"
+    ],
+    "calories": 380,
+    "protein": 26
+   },
+   {
+    "name": "Tofu and spinach scramble",
+    "tags": [
+     "Protein",
+     "Fruit or vegetables",
+     "Whole grains"
+    ],
+    "ingredients": [
+     "firm tofu",
+     "chopped bell pepper",
+     "spinach",
+     "olive oil",
+     "turmeric",
+     "whole-grain bread"
+    ],
+    "calories": 350,
+    "protein": 26
+   },
+   {
+    "name": "Raspberry ricotta toast",
+    "tags": [
+     "Protein",
+     "Fruit or vegetables",
+     "Whole grains"
+    ],
+    "ingredients": [
+     "part-skim ricotta",
+     "whole-grain bread",
+     "raspberries"
+    ],
+    "calories": 460,
+    "protein": 27
+   },
+   {
+    "name": "Zucchini and feta egg cups",
+    "tags": [
+     "Protein",
+     "Fruit or vegetables"
+    ],
+    "ingredients": [
+     "eggs",
+     "grated zucchini",
+     "crumbled feta",
+     "halved cherry tomatoes"
+    ],
+    "calories": 340,
+    "protein": 26
+   }
+  ],
+  "Lunch": [
+   {
+    "name": "Chicken, apple and walnut salad",
+    "tags": [
+     "Protein",
+     "Fruit or vegetables"
+    ],
+    "ingredients": [
+     "cooked chicken breast",
+     "mixed greens",
+     "apple",
+     "chopped walnuts",
+     "olive oil",
+     "lemon juice"
+    ],
+    "calories": 430,
+    "protein": 38
+   },
+   {
+    "name": "Tuna stuffed avocado with an orange",
+    "tags": [
+     "Protein",
+     "Fruit or vegetables"
+    ],
+    "ingredients": [
+     "tuna in water",
+     "avocado",
+     "plain nonfat Greek yogurt",
+     "celery",
+     "lemon juice",
+     "orange"
+    ],
+    "calories": 360,
+    "protein": 31
+   },
+   {
+    "name": "Egg salad sandwich",
+    "tags": [
+     "Protein",
+     "Fruit or vegetables",
+     "Whole grains"
+    ],
+    "ingredients": [
+     "eggs",
+     "plain nonfat Greek yogurt",
+     "Dijon mustard",
+     "whole-grain bread",
+     "lettuce"
+    ],
+    "calories": 380,
+    "protein": 26
+   },
+   {
+    "name": "Shrimp and mango salad",
+    "tags": [
+     "Protein",
+     "Fruit or vegetables"
+    ],
+    "ingredients": [
+     "cooked shrimp",
+     "mixed greens",
+     "diced mango",
+     "avocado",
+     "olive oil",
+     "lime juice"
+    ],
+    "calories": 370,
+    "protein": 37
+   },
+   {
+    "name": "Chicken and quinoa burrito bowl",
+    "tags": [
+     "Protein",
+     "Fruit or vegetables",
+     "Whole grains"
+    ],
+    "ingredients": [
+     "cooked chicken breast",
+     "cooked quinoa",
+     "canned black beans",
+     "salsa"
+    ],
+    "calories": 380,
+    "protein": 38
+   },
+   {
+    "name": "Turkey, white bean and kale soup",
+    "tags": [
+     "Protein",
+     "Fruit or vegetables"
+    ],
+    "ingredients": [
+     "93% lean ground turkey",
+     "white beans",
+     "low-sodium vegetable broth",
+     "carrot",
+     "chopped kale",
+     "olive oil"
+    ],
+    "calories": 370,
+    "protein": 31
+   },
+   {
+    "name": "Roast beef and provolone wrap",
+    "tags": [
+     "Protein",
+     "Fruit or vegetables",
+     "Whole grains"
+    ],
+    "ingredients": [
+     "sliced roast beef",
+     "provolone cheese",
+     "whole-wheat tortilla",
+     "lettuce"
+    ],
+    "calories": 400,
+    "protein": 34
+   },
+   {
+    "name": "Lentil, beet and goat cheese salad",
+    "tags": [
+     "Protein",
+     "Fruit or vegetables"
+    ],
+    "ingredients": [
+     "cooked lentils",
+     "cooked beets",
+     "goat cheese",
+     "spinach",
+     "olive oil"
+    ],
+    "calories": 400,
+    "protein": 26
+   },
+   {
+    "name": "Edamame and brown rice bowl",
+    "tags": [
+     "Protein",
+     "Fruit or vegetables",
+     "Whole grains"
+    ],
+    "ingredients": [
+     "shelled edamame",
+     "cooked brown rice",
+     "egg",
+     "shredded carrot",
+     "reduced-sodium soy sauce"
+    ],
+    "calories": 400,
+    "protein": 29
+   },
+   {
+    "name": "Salmon salad pita",
+    "tags": [
+     "Protein",
+     "Fruit or vegetables",
+     "Whole grains"
+    ],
+    "ingredients": [
+     "pink salmon",
+     "plain nonfat Greek yogurt",
+     "cucumber",
+     "halved cherry tomatoes",
+     "whole-wheat pita"
+    ],
+    "calories": 350,
+    "protein": 34
+   },
+   {
+    "name": "Caprese chicken plate",
+    "tags": [
+     "Protein",
+     "Fruit or vegetables"
+    ],
+    "ingredients": [
+     "cooked chicken breast",
+     "fresh mozzarella",
+     "halved cherry tomatoes",
+     "olive oil",
+     "basil"
+    ],
+    "calories": 330,
+    "protein": 35
+   },
+   {
+    "name": "Broccoli and cottage cheese baked potato",
+    "tags": [
+     "Protein",
+     "Fruit or vegetables"
+    ],
+    "ingredients": [
+     "potato",
+     "low-fat cottage cheese",
+     "cooked broccoli",
+     "chives"
+    ],
+    "calories": 350,
+    "protein": 26
+   }
+  ],
+  "Dinner": [
+   {
+    "name": "Garlic shrimp pasta with zucchini",
+    "tags": [
+     "Protein",
+     "Fruit or vegetables",
+     "Whole grains"
+    ],
+    "ingredients": [
+     "raw peeled shrimp",
+     "dry whole-wheat pasta",
+     "zucchini",
+     "olive oil",
+     "garlic",
+     "lemon juice"
+    ],
+    "calories": 440,
+    "protein": 39
+   },
+   {
+    "name": "Baked cod with potatoes and asparagus",
+    "tags": [
+     "Protein",
+     "Fruit or vegetables"
+    ],
+    "ingredients": [
+     "cod",
+     "baby potatoes",
+     "asparagus",
+     "olive oil",
+     "lemon"
+    ],
+    "calories": 380,
+    "protein": 37
+   },
+   {
+    "name": "Beef and broccoli stir-fry",
+    "tags": [
+     "Protein",
+     "Fruit or vegetables",
+     "Whole grains"
+    ],
+    "ingredients": [
+     "flank steak",
+     "broccoli florets",
+     "reduced-sodium soy sauce",
+     "canola oil",
+     "cornstarch",
+     "garlic",
+     "cooked brown rice"
+    ],
+    "calories": 410,
+    "protein": 32
+   },
+   {
+    "name": "Turkey meatballs with spaghetti squash",
+    "tags": [
+     "Protein",
+     "Fruit or vegetables",
+     "Whole grains"
+    ],
+    "ingredients": [
+     "93% lean ground turkey",
+     "egg",
+     "rolled oats",
+     "marinara sauce",
+     "cooked spaghetti squash",
+     "grated Parmesan"
+    ],
+    "calories": 450,
+    "protein": 38
+   },
+   {
+    "name": "Pork tenderloin with apples and Brussels sprouts",
+    "tags": [
+     "Protein",
+     "Fruit or vegetables",
+     "Whole grains"
+    ],
+    "ingredients": [
+     "pork tenderloin",
+     "apple",
+     "Brussels sprouts",
+     "olive oil",
+     "Dijon mustard",
+     "cooked brown rice"
+    ],
+    "calories": 430,
+    "protein": 35
+   },
+   {
+    "name": "Chicken fajita bowl",
+    "tags": [
+     "Protein",
+     "Fruit or vegetables",
+     "Whole grains"
+    ],
+    "ingredients": [
+     "boneless chicken breast",
+     "bell peppers",
+     "onion",
+     "olive oil",
+     "chili powder",
+     "cooked brown rice",
+     "avocado"
+    ],
+    "calories": 430,
+    "protein": 37
+   },
+   {
+    "name": "Turkey and quinoa stuffed peppers",
+    "tags": [
+     "Protein",
+     "Fruit or vegetables",
+     "Whole grains"
+    ],
+    "ingredients": [
+     "bell peppers",
+     "93% lean ground turkey",
+     "cooked quinoa",
+     "canned diced tomatoes",
+     "shredded part-skim mozzarella"
+    ],
+    "calories": 440,
+    "protein": 35
+   },
+   {
+    "name": "Tofu, chickpea and cauliflower curry",
+    "tags": [
+     "Protein",
+     "Fruit or vegetables"
+    ],
+    "ingredients": [
+     "firm tofu",
+     "light coconut milk",
+     "cauliflower florets",
+     "canned chickpeas",
+     "curry powder"
+    ],
+    "calories": 430,
+    "protein": 30
+   },
+   {
+    "name": "Chicken, white bean and spinach skillet",
+    "tags": [
+     "Protein",
+     "Fruit or vegetables"
+    ],
+    "ingredients": [
+     "boneless skinless chicken thighs",
+     "white beans",
+     "spinach",
+     "halved cherry tomatoes",
+     "olive oil"
+    ],
+    "calories": 380,
+    "protein": 39
+   },
+   {
+    "name": "Tilapia tacos with cabbage slaw",
+    "tags": [
+     "Protein",
+     "Fruit or vegetables",
+     "Whole grains"
+    ],
+    "ingredients": [
+     "tilapia",
+     "corn tortillas",
+     "shredded cabbage",
+     "plain nonfat Greek yogurt",
+     "lime juice",
+     "olive oil",
+     "cumin"
+    ],
+    "calories": 340,
+    "protein": 35
+   },
+   {
+    "name": "Lean beef and bean chili",
+    "tags": [
+     "Protein",
+     "Fruit or vegetables"
+    ],
+    "ingredients": [
+     "93% lean ground beef",
+     "kidney beans",
+     "diced tomatoes",
+     "bell pepper",
+     "onion",
+     "chili powder"
+    ],
+    "calories": 410,
+    "protein": 37
+   },
+   {
+    "name": "Greek chicken with cucumber salad and couscous",
+    "tags": [
+     "Protein",
+     "Fruit or vegetables",
+     "Whole grains"
+    ],
+    "ingredients": [
+     "boneless chicken breast",
+     "cucumber",
+     "halved cherry tomatoes",
+     "crumbled feta",
+     "olive oil",
+     "dried oregano",
+     "lemon juice",
+     "cooked whole-wheat couscous"
+    ],
+    "calories": 410,
+    "protein": 39
+   }
+  ],
+  "Snack": [
+   {
+    "name": "Hard-boiled eggs and grapes",
+    "tags": [
+     "Protein",
+     "Fruit or vegetables"
+    ],
+    "ingredients": [
+     "eggs",
+     "grapes"
+    ],
+    "calories": 200,
+    "protein": 13
+   },
+   {
+    "name": "Apple and cheddar",
+    "tags": [
+     "Protein",
+     "Fruit or vegetables"
+    ],
+    "ingredients": [
+     "apple",
+     "cheddar cheese"
+    ],
+    "calories": 190,
+    "protein": 7
+   },
+   {
+    "name": "Edamame with lemon",
+    "tags": [
+     "Protein"
+    ],
+    "ingredients": [
+     "shelled edamame",
+     "lemon juice"
+    ],
+    "calories": 190,
+    "protein": 19
+   },
+   {
+    "name": "String cheese and a pear",
+    "tags": [
+     "Protein",
+     "Fruit or vegetables"
+    ],
+    "ingredients": [
+     "part-skim mozzarella string cheese",
+     "pear"
+    ],
+    "calories": 180,
+    "protein": 8
+   },
+   {
+    "name": "Carrots with yogurt dill dip",
+    "tags": [
+     "Protein",
+     "Fruit or vegetables"
+    ],
+    "ingredients": [
+     "carrot sticks",
+     "plain nonfat Greek yogurt",
+     "dill"
+    ],
+    "calories": 120,
+    "protein": 13
+   },
+   {
+    "name": "Banana with peanut butter",
+    "tags": [
+     "Fruit or vegetables"
+    ],
+    "ingredients": [
+     "banana",
+     "peanut butter"
+    ],
+    "calories": 200,
+    "protein": 5
+   },
+   {
+    "name": "Pistachios and a mandarin",
+    "tags": [
+     "Protein",
+     "Fruit or vegetables"
+    ],
+    "ingredients": [
+     "shelled pistachios",
+     "mandarin orange"
+    ],
+    "calories": 210,
+    "protein": 7
+   },
+   {
+    "name": "Turkey, avocado and cucumber roll-ups",
+    "tags": [
+     "Protein",
+     "Fruit or vegetables"
+    ],
+    "ingredients": [
+     "sliced turkey",
+     "avocado",
+     "cucumber"
+    ],
+    "calories": 160,
+    "protein": 12
+   },
+   {
+    "name": "Strawberry kefir smoothie",
+    "tags": [
+     "Protein",
+     "Fruit or vegetables"
+    ],
+    "ingredients": [
+     "plain low-fat kefir",
+     "strawberries"
+    ],
+    "calories": 160,
+    "protein": 11
+   },
+   {
+    "name": "Paprika roasted chickpeas",
+    "tags": [
+     "Protein",
+     "Fruit or vegetables"
+    ],
+    "ingredients": [
+     "canned chickpeas",
+     "olive oil",
+     "paprika"
+    ],
+    "calories": 180,
+    "protein": 7
+   },
+   {
+    "name": "Tomatoes and fresh mozzarella",
+    "tags": [
+     "Protein",
+     "Fruit or vegetables"
+    ],
+    "ingredients": [
+     "cherry tomatoes",
+     "fresh mozzarella"
+    ],
+    "calories": 110,
+    "protein": 7
+   },
+   {
+    "name": "Cottage cheese and pineapple",
+    "tags": [
+     "Protein",
+     "Fruit or vegetables"
+    ],
+    "ingredients": [
+     "low-fat cottage cheese",
+     "pineapple"
+    ],
+    "calories": 130,
+    "protein": 12
+   }
+  ]
+ }
+}
