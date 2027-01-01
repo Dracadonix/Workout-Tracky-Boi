@@ -1,45 +1,40 @@
 {
  "v": 1,
- "date": "2026-12-31",
+ "date": "2027-01-01",
  "meals": {
   "Breakfast": [
    {
-    "name": "Berry overnight oats",
+    "name": "Mango and almond cottage cheese bowl",
     "tags": [
      "Protein",
-     "Fruit or vegetables",
-     "Whole grains"
+     "Fruit or vegetables"
     ],
     "ingredients": [
-     "rolled oats",
-     "milk",
-     "Greek yogurt",
-     "berries",
-     "walnuts",
-     "honey"
+     "cottage cheese",
+     "mango",
+     "almonds",
+     "cinnamon"
     ],
-    "calories": 420,
-    "protein": 27,
+    "calories": 310,
+    "protein": 28,
     "recipe": {
      "serves": 1,
      "minutes": 5,
      "items": [
-      "1/2 cup rolled oats",
-      "1/2 cup 2% milk",
-      "3/4 cup plain nonfat Greek yogurt",
-      "1/2 cup berries",
-      "1 tablespoon chopped walnuts",
-      "1 teaspoon honey"
+      "1 cup low-fat cottage cheese",
+      "1/2 cup diced mango",
+      "2 tablespoons sliced almonds",
+      "a pinch of cinnamon"
      ],
      "steps": [
-      "Stir the oats, milk, yogurt and honey together in a jar.",
-      "Cover and refrigerate overnight.",
-      "Top with the berries and walnuts, and eat it cold."
+      "Spoon the cottage cheese into a bowl.",
+      "Top with the mango.",
+      "Sprinkle with the almonds and cinnamon."
      ]
     }
    },
    {
-    "name": "Spinach and tomato scramble",
+    "name": "Kale and Swiss scramble",
     "tags": [
      "Protein",
      "Fruit or vegetables",
@@ -47,310 +42,299 @@
     ],
     "ingredients": [
      "eggs",
-     "cottage cheese",
-     "spinach",
-     "cherry tomatoes",
+     "egg whites",
+     "kale",
+     "Swiss cheese",
      "olive oil",
-     "whole-grain bread",
-     "black pepper"
+     "whole-grain bread"
     ],
-    "calories": 390,
-    "protein": 29,
+    "calories": 430,
+    "protein": 36,
     "recipe": {
      "serves": 1,
-     "minutes": 10,
+     "minutes": 12,
      "items": [
       "2 eggs",
-      "1/2 cup low-fat cottage cheese",
-      "1 cup fresh spinach",
-      "1/2 cup halved cherry tomatoes",
+      "1/2 cup pasteurized liquid egg whites",
+      "1 cup chopped kale",
+      "1 slice Swiss cheese",
       "1 teaspoon olive oil",
-      "1 slice whole-grain bread",
-      "black pepper"
+      "1 slice whole-grain bread"
      ],
      "steps": [
-      "Heat the oil in a nonstick pan over medium heat and cook the tomatoes for 2 minutes.",
-      "Add the spinach and stir until it wilts, about 1 minute.",
-      "Pour in the beaten eggs and stir gently until fully set, 2 to 3 minutes.",
-      "Season with pepper and serve with the cottage cheese and toasted bread."
+      "Cook the kale in the oil in a nonstick pan over medium heat for 3 minutes.",
+      "Beat the eggs with the egg whites.",
+      "Pour in the eggs and stir gently until fully set, 3 to 4 minutes.",
+      "Lay the cheese on top until it melts, and serve with the toasted bread."
      ]
     }
    },
    {
-    "name": "Apple and peanut butter toast with yogurt",
+    "name": "Warm berry oatmeal with yogurt",
     "tags": [
      "Protein",
      "Fruit or vegetables",
      "Whole grains"
     ],
     "ingredients": [
-     "whole-grain bread",
-     "peanut butter",
-     "apple",
+     "oats",
+     "milk",
+     "berries",
      "Greek yogurt",
-     "cinnamon"
+     "honey"
     ],
-    "calories": 390,
+    "calories": 400,
     "protein": 25,
     "recipe": {
      "serves": 1,
-     "minutes": 5,
+     "minutes": 10,
      "items": [
-      "1 slice whole-grain bread",
-      "1 tablespoon peanut butter",
-      "1 apple",
-      "3/4 cup plain nonfat Greek yogurt",
-      "a pinch of cinnamon"
+      "1/2 cup rolled oats",
+      "1 cup 2% milk",
+      "1/2 cup berries",
+      "1/2 cup plain nonfat Greek yogurt",
+      "1 teaspoon honey"
      ],
      "steps": [
-      "Toast the bread and spread it with the peanut butter.",
-      "Slice the apple thinly and lay it on top.",
-      "Sprinkle with cinnamon and eat the remaining apple slices with the yogurt."
+      "Simmer the oats in the milk for 5 minutes, stirring.",
+      "Stir in the berries and cook for 1 minute.",
+      "Top with the yogurt and honey."
      ]
     }
    }
   ],
   "Lunch": [
    {
-    "name": "Turkey and avocado wrap",
+    "name": "Turkey, pear and feta salad",
     "tags": [
      "Protein",
-     "Fruit or vegetables",
-     "Whole grains"
+     "Fruit or vegetables"
     ],
     "ingredients": [
-     "whole-wheat tortilla",
-     "avocado",
-     "sliced turkey",
-     "lettuce",
-     "cucumber"
+     "turkey",
+     "mixed greens",
+     "pear",
+     "feta",
+     "pumpkin seeds",
+     "olive oil"
     ],
-    "calories": 380,
-    "protein": 26,
+    "calories": 420,
+    "protein": 29,
     "recipe": {
      "serves": 1,
      "minutes": 5,
      "items": [
-      "1 whole-wheat tortilla",
-      "1/4 avocado, mashed",
       "4 ounces sliced turkey",
-      "a handful of lettuce",
-      "1/4 sliced cucumber"
+      "2 cups mixed greens",
+      "1/2 pear",
+      "1/4 cup crumbled feta",
+      "1 tablespoon pumpkin seeds",
+      "2 teaspoons olive oil"
      ],
      "steps": [
-      "Spread the avocado over the tortilla.",
-      "Layer on the turkey, lettuce and cucumber.",
-      "Roll it tightly and cut it in half."
+      "Lay the turkey and sliced pear over the greens.",
+      "Top with the feta and pumpkin seeds.",
+      "Drizzle with the oil just before eating."
      ]
     }
    },
    {
-    "name": "Chickpea, tuna and cucumber salad",
+    "name": "Chicken, black bean and corn salad",
     "tags": [
      "Protein",
      "Fruit or vegetables"
     ],
     "ingredients": [
-     "chickpeas",
-     "tuna",
-     "cucumber",
-     "cherry tomatoes",
-     "feta",
+     "black beans",
+     "chicken breast",
+     "corn",
+     "bell pepper",
      "olive oil",
-     "lemon juice"
+     "lime juice"
     ],
-    "calories": 380,
-    "protein": 25,
+    "calories": 450,
+    "protein": 39,
     "recipe": {
      "serves": 2,
      "minutes": 10,
      "items": [
-      "1 can (15 ounces) chickpeas",
-      "1 chopped cucumber",
-      "1 cup halved cherry tomatoes",
-      "1/4 cup crumbled feta",
+      "1 can (15 ounces) black beans",
+      "6 ounces diced cooked chicken breast",
+      "1 cup cooked corn",
+      "1 chopped bell pepper",
       "1 tablespoon olive oil",
-      "juice of 1/2 lemon",
-      "1 can (5 ounces) tuna in water"
+      "2 tablespoons lime juice"
      ],
      "steps": [
-      "Drain and rinse the chickpeas.",
-      "Mix them with the drained tuna, cucumber and tomatoes.",
-      "Dress with the oil and lemon juice, then top with the feta."
+      "Drain and rinse the beans.",
+      "Mix them with the chicken, corn and bell pepper.",
+      "Dress with the oil and lime juice, and chill the second portion."
      ]
     }
    },
    {
-    "name": "Chicken, vegetable and lentil soup",
+    "name": "Tomato, white bean and chicken soup",
     "tags": [
      "Protein",
      "Fruit or vegetables"
     ],
     "ingredients": [
-     "lentils",
-     "chicken breast",
-     "diced tomatoes",
+     "white beans",
+     "tomatoes",
      "vegetable broth",
-     "carrot",
      "onion",
      "olive oil",
-     "cumin"
+     "chicken breast",
+     "spinach"
     ],
-    "calories": 360,
-    "protein": 35,
+    "calories": 350,
+    "protein": 34,
     "recipe": {
      "serves": 2,
      "minutes": 25,
      "items": [
-      "1 can (15 ounces) lentils",
+      "1 can (15 ounces) white beans",
       "1 can (14 ounces) diced tomatoes",
       "2 cups low-sodium vegetable broth",
-      "1 chopped carrot",
       "1/2 chopped onion",
       "1 teaspoon olive oil",
-      "1/2 teaspoon cumin",
-      "1 cup shredded cooked chicken breast"
+      "1 cup shredded cooked chicken breast",
+      "2 cups spinach"
      ],
      "steps": [
-      "Cook the onion and carrot in the oil over medium heat for 5 minutes.",
-      "Stir in the cumin, tomatoes, broth and the drained, rinsed lentils.",
-      "Simmer for 15 minutes, until the carrot is tender, adding the chicken for the last 5 minutes until steaming hot."
+      "Cook the onion in the oil over medium heat for 5 minutes.",
+      "Add the tomatoes, broth and the drained, rinsed beans and simmer for 10 minutes.",
+      "Stir in the chicken and spinach and cook for 5 minutes, until steaming hot."
      ]
     }
    }
   ],
   "Dinner": [
    {
-    "name": "Lemon salmon with green beans",
+    "name": "Herb-baked trout with broccoli",
     "tags": [
      "Protein",
      "Fruit or vegetables",
      "Whole grains"
     ],
     "ingredients": [
-     "salmon",
-     "green beans",
+     "trout",
+     "broccoli",
      "olive oil",
      "lemon",
-     "dill",
-     "brown rice"
+     "thyme",
+     "quinoa"
     ],
-    "calories": 490,
-    "protein": 34,
+    "calories": 430,
+    "protein": 38,
     "recipe": {
      "serves": 2,
-     "minutes": 25,
+     "minutes": 30,
      "items": [
-      "2 salmon fillets (about 5 ounces each)",
-      "2 cups trimmed green beans",
+      "2 trout fillets (about 5 ounces each)",
+      "3 cups broccoli florets",
       "1 tablespoon olive oil",
       "1 lemon",
-      "1 teaspoon dried dill",
-      "1 cup cooked brown rice"
+      "1 teaspoon dried thyme",
+      "1 cup cooked quinoa"
      ],
      "steps": [
       "Heat the oven to 400°F and line a baking sheet.",
-      "Toss the beans with half the oil and spread them on the sheet.",
-      "Add the salmon, brush with the remaining oil, and top with the dill and lemon slices.",
-      "Bake for 12 to 15 minutes, until the salmon reaches 145°F, and serve with the rice."
+      "Toss the broccoli with half the oil and roast it on the sheet for 8 minutes.",
+      "Add the trout, brush with the remaining oil, and top with the thyme and lemon slices.",
+      "Bake for 10 to 12 minutes, until the trout reaches 145°F, and serve with the hot quinoa."
      ]
     }
    },
    {
-    "name": "One-pan chicken and vegetables",
+    "name": "Roasted turkey tenderloin with carrots and potatoes",
     "tags": [
      "Protein",
      "Fruit or vegetables"
     ],
     "ingredients": [
-     "chicken breast",
-     "broccoli",
-     "sweet potato",
+     "turkey breast",
+     "potatoes",
+     "carrots",
      "olive oil",
-     "paprika",
-     "garlic powder"
+     "rosemary"
     ],
-    "calories": 370,
-    "protein": 42,
+    "calories": 410,
+    "protein": 44,
     "recipe": {
      "serves": 2,
-     "minutes": 35,
+     "minutes": 55,
      "items": [
-      "2 small boneless chicken breasts (about 6 ounces each)",
-      "2 cups broccoli florets",
-      "1 large sweet potato in 1/2-inch cubes",
+      "12 ounces turkey breast tenderloin",
+      "10 ounces baby potatoes",
+      "2 cups sliced carrots",
       "1 tablespoon olive oil",
-      "1 teaspoon paprika",
-      "1/2 teaspoon garlic powder"
+      "1 teaspoon dried rosemary"
      ],
      "steps": [
       "Heat the oven to 425°F.",
-      "Toss the sweet potato with half the oil and roast on a baking sheet for 10 minutes.",
-      "Coat the chicken and broccoli with the remaining oil and the spices, and add them to the sheet.",
-      "Roast for 18 to 22 minutes, until the thickest part of the chicken reaches 165°F."
+      "Toss the halved potatoes and the carrots with half the oil and roast on a baking sheet for 15 minutes.",
+      "Rub the turkey with the remaining oil and the rosemary, and add it to the sheet.",
+      "Roast for 25 to 30 minutes, until the thickest part of the turkey reaches 165°F, then rest it for 5 minutes and slice."
      ]
     }
    },
    {
-    "name": "Turkey and black bean tacos",
+    "name": "Shrimp and pepper rice skillet",
     "tags": [
      "Protein",
      "Fruit or vegetables",
      "Whole grains"
     ],
     "ingredients": [
-     "ground turkey",
-     "black beans",
-     "bell pepper",
+     "shrimp",
+     "brown rice",
+     "bell peppers",
      "onion",
-     "corn tortillas",
+     "peas",
      "olive oil",
-     "chili powder",
-     "avocado",
-     "salsa"
+     "paprika"
     ],
-    "calories": 490,
-    "protein": 30,
+    "calories": 470,
+    "protein": 38,
     "recipe": {
      "serves": 2,
-     "minutes": 25,
+     "minutes": 20,
      "items": [
-      "6 ounces 93% lean ground turkey",
-      "1 can (15 ounces) black beans",
-      "1 sliced bell pepper",
-      "1/2 sliced onion",
-      "4 corn tortillas",
-      "1 teaspoon olive oil",
-      "1/2 teaspoon chili powder",
-      "1/4 sliced avocado",
-      "salsa"
+      "10 ounces raw peeled shrimp",
+      "1 1/2 cups cooked brown rice",
+      "2 sliced bell peppers",
+      "1/2 chopped onion",
+      "1 cup frozen peas",
+      "4 teaspoons olive oil",
+      "1/2 teaspoon paprika"
      ],
      "steps": [
-      "Cook the turkey, pepper and onion in the oil over medium heat for 8 to 10 minutes, until the turkey reaches 165°F.",
-      "Add the drained, rinsed beans and the chili powder, and cook for 3 minutes.",
-      "Warm the tortillas, fill them, and top with the avocado and salsa."
+      "Cook the peppers and onion in the oil over medium heat for 6 minutes.",
+      "Add the shrimp and paprika and cook for 3 to 4 minutes, until the shrimp are pink and firm.",
+      "Stir in the peas and cooked rice and heat for 3 to 4 minutes, until steaming hot."
      ]
     }
    }
   ],
   "Snack": [
    {
-    "name": "Plain Greek yogurt and a banana",
+    "name": "Greek yogurt and raspberries",
     "tags": [
      "Protein",
      "Fruit or vegetables"
     ],
     "ingredients": [
      "Greek yogurt",
-     "banana"
+     "raspberries"
     ],
-    "calories": 205,
+    "calories": 130,
     "protein": 18,
     "recipe": {
      "serves": 1,
      "items": [
       "3/4 cup plain nonfat Greek yogurt",
-      "1 medium banana"
+      "1/2 cup raspberries"
      ],
      "steps": [
       "Serve together. No cooking needed."
@@ -358,22 +342,21 @@
     }
    },
    {
-    "name": "Cottage cheese and berries",
+    "name": "Sliced turkey and Swiss cheese",
     "tags": [
-     "Protein",
-     "Fruit or vegetables"
+     "Protein"
     ],
     "ingredients": [
-     "cottage cheese",
-     "berries"
+     "turkey",
+     "Swiss cheese"
     ],
-    "calories": 175,
-    "protein": 19,
+    "calories": 140,
+    "protein": 16,
     "recipe": {
      "serves": 1,
      "items": [
-      "3/4 cup low-fat cottage cheese",
-      "1/2 cup berries"
+      "2 ounces sliced turkey",
+      "1 slice Swiss cheese"
      ],
      "steps": [
       "Serve together. No cooking needed."
@@ -381,21 +364,21 @@
     }
    },
    {
-    "name": "Almonds and an orange",
+    "name": "Walnuts and grapes",
     "tags": [
      "Fruit or vegetables"
     ],
     "ingredients": [
-     "almonds",
-     "orange"
+     "walnuts",
+     "grapes"
     ],
-    "calories": 230,
-    "protein": 7,
+    "calories": 240,
+    "protein": 5,
     "recipe": {
      "serves": 1,
      "items": [
-      "1 ounce almonds",
-      "1 medium orange"
+      "1 ounce walnuts",
+      "1/2 cup grapes"
      ],
      "steps": [
       "Serve together. No cooking needed."
